@@ -6,7 +6,7 @@
 
 指程序中，直接书写的固定值（数据），就称为字面量
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260911204513291.png" alt="image-20260911204513291" style="zoom:50%;" />
+<img src="../assets/image-20260911204513291.png" alt="image-20260911204513291" style="zoom:50%;" />
 
 
 
@@ -191,7 +191,7 @@ print(data_list)
 
 类型注解是 Python 中的一种语法特性，用于**明确标识变量、函数参数和返回值的数据类型**，从而使代码更清晰、更安全、更易维护
 
-![image-20260917194758791](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260917194758791.png)
+![image-20260917194758791](../assets/image-20260917194758791.png)
 
 允许同时存在两种数据类型时，可以用 | 标识，如 `list[int | str]`
 
@@ -201,7 +201,7 @@ print(data_list)
 
 类型推断是指 Python 解释器自动推断出变量、表达式或函数返回值的数据类型的能力，而无需开发者显示声明
 
-![image-20260917194946606](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260917194946606.png)
+![image-20260917194946606](../assets/image-20260917194946606.png)
 
 
 
@@ -230,7 +230,7 @@ Python 是动态类型语言，添加的类型注解**只是提示，并不是�
 
 ### 函数中的类型注解
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260917195935626.png" alt="image-20260917195935626" style="zoom:67%;" />
+<img src="../assets/image-20260917195935626.png" alt="image-20260917195935626" style="zoom:67%;" />
 
 
 
@@ -246,7 +246,7 @@ Python 是动态类型语言，添加的类型注解**只是提示，并不是�
 
 在模块中可以定义变量、函数、类，以及可执行的代码
 
-![image-20260917200441886](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260917200441886.png)
+![image-20260917200441886](../assets/image-20260917200441886.png)
 
 
 
@@ -339,7 +339,7 @@ if st.button("新建会话", icon="🖍️", use_container_width=True):
 - 包：本质就是一个文件夹，该文件夹中可以包含若干 python 模块（.py 文件），文件夹下还包含了一个**`__init__.py`**
 - 作用：模块文件较多时，用来管理多个模块（包的本质也是一个模块）
 
-![image-20260919154452269](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919154452269.png)
+![image-20260919154452269](../assets/image-20260919154452269.png)
 
 
 
@@ -374,7 +374,7 @@ if st.button("新建会话", icon="🖍️", use_container_width=True):
 
 - 定义类的语法如下：
 
-![image-20260919160013664](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919160013664.png)
+![image-20260919160013664](../assets/image-20260919160013664.png)
 
 说明：
 
@@ -388,7 +388,7 @@ if st.button("新建会话", icon="🖍️", use_container_width=True):
 
 在类中定义实例方法时，定义语法与之前学习的函数定义的方式是一致的
 
-![image-20260919160444468](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919160444468.png)
+![image-20260919160444468](../assets/image-20260919160444468.png)
 
 
 
@@ -407,7 +407,7 @@ if st.button("新建会话", icon="🖍️", use_container_width=True):
 
 
 
-![image-20260919161223197](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919161223197.png)
+![image-20260919161223197](../assets/image-20260919161223197.png)
 
 这时候就可以用魔法方法来解决这个问题
 
@@ -452,7 +452,7 @@ print(c1 < c2)  # False
 - 实例属性：实例属性属于每个具体对象的属性，每个对象都是独立的（各个对象特有的数据）
 - 类属性：类属性是属于类本身的属性，所有实例共享的（所有对象共享的数据或配置）
 
-![image-20260919162842435](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919162842435.png)
+![image-20260919162842435](../assets/image-20260919162842435.png)
 
 说明：
 
@@ -473,7 +473,7 @@ print(c1 < c2)  # False
   - 保证数据、逻辑的正确性，避免程序执行混乱
   - 在开发阶段，尽量发现更多的问题，尽早解决问题，保障程序正常执行
 
-![image-20260919192856441](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919192856441.png)
+![image-20260919192856441](../assets/image-20260919192856441.png)
 
 
 
@@ -513,7 +513,7 @@ finally:
 
 异常传递就是异常在函数调用中层层上报的过程，直到有人处理它，或者程序崩溃
 
-![image-20260919194119729](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919194119729.png)
+![image-20260919194119729](../assets/image-20260919194119729.png)
 
 
 
@@ -525,7 +525,7 @@ finally:
 
 with 语句 (上下文管理器) 的核心作用就是确保资源的总是被正确获取和释放（即使发生异常，也会被正确释放），也是项目开发中的推荐方式
 
-![image-20260926104044371](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260926104044371.png)
+![image-20260926104044371](../assets/image-20260926104044371.png)
 
 
 
@@ -539,9 +539,9 @@ with 语句 (上下文管理器) 的核心作用就是确保资源的总是被�
 
 其实就是一个用代码模拟人脑神经网络的程序（参数量极其庞大，通常达到数十亿至数千亿级别），通过大量的数据训练后，使其具备理解人类语言、思考、推理并输出人类语言的能力。
 
-![image-20260919194839769](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919194839769.png)
+![image-20260919194839769](../assets/image-20260919194839769.png)
 
-![image-20260919194904733](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919194904733.png)
+![image-20260919194904733](../assets/image-20260919194904733.png)
 
 
 
@@ -549,7 +549,7 @@ with 语句 (上下文管理器) 的核心作用就是确保资源的总是被�
 
 ### 方案
 
-![image-20260919195806447](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919195806447.png)
+![image-20260919195806447](../assets/image-20260919195806447.png)
 
 
 
@@ -589,13 +589,13 @@ OLLAMA_MODELS=你想要保存下载的模型的目录
 
 环境变量配置方式，在前面的课程中已经讲过了，和之前配置的方式是一致的，这里不再赘述，配置完成如图：
 
-![image-20260919211831360](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919211831360.png)
+![image-20260919211831360](../assets/image-20260919211831360.png)
 
 
 
 **搜索并下载模型**
 
-![image-20260919212557003](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260919212557003.png)
+![image-20260919212557003](../assets/image-20260919212557003.png)
 
 
 
@@ -611,7 +611,7 @@ OLLAMA_MODELS=你想要保存下载的模型的目录
 - IPv4 地址：32 位二进制
 - IPv6 地址：128 位二进制
 
-![image-20260920083715949](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260920083715949.png)
+![image-20260920083715949](../assets/image-20260920083715949.png)
 
 注意：127.0.0.1 是一个非常特殊的 IP 地址，表示的是本机地址（也称为本地回环地址）
 
@@ -629,7 +629,7 @@ IP 地址不便于记忆，因此设计出了域名，并通过 DNS (域名解�
 
 端口号（Port）是整数，取值范围在0-65535，它是用来**标识计算机设备中的运行中的程序**
 
-![image-20260920084053039](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260920084053039.png)
+![image-20260920084053039](../assets/image-20260920084053039.png)
 
 ### 网络模型
 
@@ -642,7 +642,7 @@ IP 地址不便于记忆，因此设计出了域名，并通过 DNS (域名解�
 - OSI 网络模型：全球网络互连标准模型
 - TCP/IP 网络模型：可以认为是 OSI 的简化版
 
-![image-20260920084830593](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260920084830593.png)
+![image-20260920084830593](../assets/image-20260920084830593.png)
 
 
 
@@ -652,7 +652,7 @@ IP 地址不便于记忆，因此设计出了域名，并通过 DNS (域名解�
 
 概念：Hyper Text Transfer Protocol，超文本传输协议，规定了客户端和服务器之间数据传输的规则（只有在请求及响应中都遵循了统一的规则，服务端才能读懂客户端发送来的请求，客户端才能解析服务端响应的结果）
 
-![image-20260920085026715](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260920085026715.png)
+![image-20260920085026715](../assets/image-20260920085026715.png)
 
 特点： 
 
@@ -664,13 +664,13 @@ IP 地址不便于记忆，因此设计出了域名，并通过 DNS (域名解�
 
 ### 接口调用
 
-![image-20260920090552611](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260920090552611.png)
+![image-20260920090552611](../assets/image-20260920090552611.png)
 
 
 
 **解读**
 
-![image-20260920090856936](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260920090856936.png)
+![image-20260920090856936](../assets/image-20260920090856936.png)
 
 
 
@@ -680,13 +680,13 @@ IP 地址不便于记忆，因此设计出了域名，并通过 DNS (域名解�
 
 **现状**
 
-![image-20260920090657281](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260920090657281.png)
+![image-20260920090657281](../assets/image-20260920090657281.png)
 
 
 
 **处理方案 - 会话历史滚雪球**
 
-![image-20260920090752392](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260920090752392.png)
+![image-20260920090752392](../assets/image-20260920090752392.png)
 
 
 
@@ -696,13 +696,13 @@ IP 地址不便于记忆，因此设计出了域名，并通过 DNS (域名解�
 
 在Ollama官网中选择 Docs 后找到 API文档参考
 
-![image-20260923192812761](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260923192812761.png)
+![image-20260923192812761](../assets/image-20260923192812761.png)
 
 
 
 先确保模型在本地跑
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260923192940121.png" alt="image-20260923192940121" style="zoom:50%;" />
+<img src="../assets/image-20260923192940121.png" alt="image-20260923192940121" style="zoom:50%;" />
 
 请求的JSON与接口调用的基本一致
 
@@ -785,9 +785,9 @@ print(response.choices[0].message.content)
 - 提示词 (Prompt)：是引导大模型 (LLM) 进行内容生成的命令（一句话、一个问题等）
 - 提示词工程 (Prompt Engineering)：通过有技巧的编写提示词，使大模型生成出尽可能符合预期的内容，这一持续性的过程就称为提示词工程
 
-![image-20260923195606161](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260923195606161.png)
+![image-20260923195606161](../assets/image-20260923195606161.png)
 
-![image-20260923195630619](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260923195630619.png)
+![image-20260923195630619](../assets/image-20260923195630619.png)
 
 
 
@@ -1197,7 +1197,7 @@ JSON 是软件开发中最常用的数据交换格式，而为了简化 JSON 数
 
 在 Python 标准库中就提供了处理 JSON 数据的核心模块 json
 
-![image-20260926105615238](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260926105615238.png)
+![image-20260926105615238](../assets/image-20260926105615238.png)
 
 **示例**
 
@@ -1592,7 +1592,7 @@ if prompt:
 
 **数据清洗**：是指对采集到的原始数据进行处理、修正、转换和标准化的过程，目的是让数据变得规范、准确
 
-![image-20260926174533372](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260926174533372.png)
+![image-20260926174533372](../assets/image-20260926174533372.png)
 
 
 
@@ -1602,7 +1602,7 @@ robots 协议也称为爬虫协议、爬虫规则，是指网站根目录下存�
 
 用于告诉爬虫哪些页面可以抓取，哪些页面不能抓取（君子协议）
 
-![image-20260926174840748](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260926174840748.png)
+![image-20260926174840748](../assets/image-20260926174840748.png)
 
 
 
@@ -1839,15 +1839,15 @@ if __name__ == '__main__':
 
 一次20个数据
 
-![image-20260929212920717](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260929212920717.png)
+![image-20260929212920717](../assets/image-20260929212920717.png)
 
 
 
 点击可查看接口的网址及请求体
 
-![image-20260929213133325](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260929213133325.png)
+![image-20260929213133325](../assets/image-20260929213133325.png)
 
-![image-20260929213150251](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260929213150251.png)
+![image-20260929213150251](../assets/image-20260929213150251.png)
 
 
 
@@ -1889,13 +1889,13 @@ def main():
 
 获取的数据中有些不为null的内容获取时变成了null
 
-![image-20260929220446646](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260929220446646.png)
+![image-20260929220446646](../assets/image-20260929220446646.png)
 
 
 
 原因是前端页面中个别标签的布局没有遵从布局规范，我们之前xpath里面的数组下标是硬编码，所以会爬取失败
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260929220706265.png" alt="image-20260929220706265" style="zoom:50%;" />
+<img src="../assets/image-20260929220706265.png" alt="image-20260929220706265" style="zoom:50%;" />
 
 ```python
 movie_dates = movie_doc.xpath("//*[@id='original_header']/div[2]/section/div[1]/div/span[2]/text()")  # 上映时间
@@ -1981,7 +1981,7 @@ print(result)
 
 **数据分析**：从一堆看似杂乱的数据中，通过数据清洗、分析、可视化等手段，找出有价值的信息和结论，从而帮我们解决实际的问题（如：用户订单数据的分析、电影榜单数据分析、学校学生成绩分析等）。
 
-![image-20260930161653284](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260930161653284.png)
+![image-20260930161653284](../assets/image-20260930161653284.png)
 
 
 
@@ -1989,11 +1989,11 @@ print(result)
 
 Jupyter Notebook 是一个基于 Web 网页的、交互式的编程笔记本，让你可以把代码、运行结果、图表和笔记全部都放在一个文件里（在数据分析、机器学习、教学和科研等领域的数据实验室）
 
-![image-20260930162407574](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260930162407574.png)
+![image-20260930162407574](../assets/image-20260930162407574.png)
 
 可以直接在Pycharm中创建jupyter notebook文件：
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260930163133505.png" alt="image-20260930163133505" style="zoom:67%;" />
+<img src="../assets/image-20260930163133505.png" alt="image-20260930163133505" style="zoom:67%;" />
 
 
 
@@ -2017,7 +2017,7 @@ Jupyter 的渲染规则是：
 
 ● 核心：DataFrame（类似表格）、Series（类似表格中的一列）
 
-![image-20260930165143052](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260930165143052.png)
+![image-20260930165143052](../assets/image-20260930165143052.png)
 
 
 
@@ -2089,7 +2089,7 @@ df4 = pd.DataFrame([
 
 #### 属性
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260930202859871.png" alt="image-20260930202859871" style="zoom:50%;" />
+<img src="../assets/image-20260930202859871.png" alt="image-20260930202859871" style="zoom:50%;" />
 
 ```python
 # DataFrame 常见属性 - index , columns , values, size , dtypes , shape
@@ -2127,7 +2127,7 @@ s = df1['数学']
 
 #### 属性
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260930203826271.png" alt="image-20260930203826271" style="zoom:50%;" />
+<img src="../assets/image-20260930203826271.png" alt="image-20260930203826271" style="zoom:50%;" />
 
 ```python
 # Series 常见属性 - index , values, size , dtype , shape
@@ -2146,7 +2146,7 @@ s3.shape # shape ：维度(行, )
 
 基于 Pandas 中提供的 API，可以很方便的各类数据文件（csv、Excel、数据库、网络数据等）的读取和写入
 
-![image-20260930210726721](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260930210726721.png)
+![image-20260930210726721](../assets/image-20260930210726721.png)
 
 ```python
 import pandas as pd
@@ -2188,7 +2188,7 @@ df = pd.read_sql("select * from table", conn) #读数据库
 
 ## 数据查看、选择及过滤
 
-![image-20261012161506044](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20261012161506044.png)
+![image-20261012161506044](../assets/image-20261012161506044.png)
 
 
 
@@ -2223,7 +2223,7 @@ df3[(df3['产品类别'].isin(['服装', '食品'])) & (df3['支付方式'].isin
 
 **数据清洗**是指发现并纠正数据中可识别的错误的过程，包括处理缺失值、重复值、异常值，统一数据格式，保证数据的一致性
 
-![image-20261012191154092](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20261012191154092.png)
+![image-20261012191154092](../assets/image-20261012191154092.png)
 
 
 
@@ -2295,7 +2295,7 @@ df['订单日期'] = df['订单日期'].str.replace('/','-')
 
 多列排序：进行多个列排序时，会先按照第一列进行排序，第一列的值相同时，才会按照第二列进行排序
 
-![image-20261012192724222](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20261012192724222.png)
+![image-20261012192724222](../assets/image-20261012192724222.png)
 
 ```python
 # 2．排序
@@ -2320,7 +2320,7 @@ df.sort_values(['单价', '销售数量'], ascending=[True, False])
 
 分组操作就是把数据按照某个特征分成不同的组，然后对每个组分别进行统计计算
 
-![image-20261012194741143](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20261012194741143.png)
+![image-20261012194741143](../assets/image-20261012194741143.png)
 
 ```python
 df['销售金额'] = df['单价'] * df['销售数量']
@@ -2388,4 +2388,89 @@ plt.show()
 
 ### 图表详解
 
-![image-20261012200432520](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20261012200432520.png)
+![image-20261012200432520](../assets/image-20261012200432520.png)
+
+
+
+```python
+from matplotlib import pyplot as plt
+import random
+
+# 展示中文
+plt.rcParams['font.sans-serif'] = ['SimHei']
+
+x = [i for i in range (1, 25)]
+y_bj = [random.randint(13, 25) for i in range(1, 25)]
+y_sh = [random.randint(16, 28) for i in range(1, 25)]
+
+
+plt.figure(figsize=(10, 5)) # 设置画布大小（宽，高）
+plt.plot(x, y_bj, label='北京')
+plt.plot(x, y_sh, label='上海')
+
+# 设置折线图详细信息
+plt.title('气温变化趋势', fontsize=20) # 标题
+plt.xlabel('时间') # x轴标签
+plt.ylabel('气温') # y轴标签
+
+# plt.xticks(x[::2])
+plt.xticks(x, rotation=45) # x轴刻度旋转45度
+y_ticks = [i for i in range (13, 29)]
+plt.yticks(y_ticks) # y轴刻度
+
+plt.grid(linestyle='-.') # 网格
+plt.legend(loc='best') # 图例
+
+
+plt.show()
+```
+
+
+
+### 创建子图
+
+为了能同时展示多个图表，便于图表之间数据的直观对比和分析，更高效、更专业地组织和呈现复杂的可视化信息，常会在一个画布上创建多个子图
+
+![image-20261021192447084](../assets/image-20261021192447084.png)
+
+
+
+**案例 - 创建柱状图与饼状图**
+
+```python
+from matplotlib.axes import Axes
+import matplotlib.pyplot as plt
+
+# 设置中文字体
+plt.rcParams['font.sans-serif'] = ['SimHei']
+
+# 创建子图
+# figure - 画布对象，axes - 子图数组(里面存放的是Axes对象)
+figure, axes = plt.subplots(nrows=1, ncols=2, figsize=(20, 8), dpi=100)
+
+# 图1 - 柱状图(.bar)
+countries = ['美国', '中国', '日本', '韩国', '印度']
+values = [100, 150, 130, 180, 120]
+
+axes1: Axes = axes[0]
+axes1.bar(countries, values, color='green')
+axes1.set_title('世界石油储量', fontsize=20, pad=20)
+axes1.set_xlabel('国家', fontsize=16)
+axes1.set_ylabel('石油储量（亿吨）', fontsize=16)
+axes1.grid(linestyle='--', alpha=0.5)
+
+# 图2 - 饼状图(.pie) - 世界人口比例
+labels = ['中国', '印度', '美国', '巴基斯坦', '孟加拉国', '巴西', '俄罗斯', '印度尼西亚', '其他']
+sizes = [1393, 1269, 329, 215, 166, 200, 150, 100, 50]
+
+axes2: Axes = axes[1]
+axes2.pie(sizes, labels=labels, autopct='%1.1f%%', startangle=90)
+axes2.axis('equal')
+axes2.set_title('世界人口比例', fontsize=20, pad=20)
+# 显示图例, ncol=4, 表示4列, bbox_to_anchor=(0.5, -0.25)表示图例位置
+axes2.legend(loc='lower center', ncol=4, bbox_to_anchor=(0.5, -0.1))
+
+# 保存图片
+plt.savefig('data/04.matplotlib.other.png')
+```
+

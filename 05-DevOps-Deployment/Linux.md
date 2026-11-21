@@ -4,7 +4,7 @@
 
 Linux 是一套免费使用和自由传播的**操作系统**
 
-![image-20260821104529276](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260821104529276.png)
+![image-20260821104529276](../assets/image-20260821104529276.png)
 
 ## Linux系统版本
 
@@ -26,7 +26,7 @@ Linux 系统分为**内核版和发行版**
   - openSUSE：对个人完全免费、图形界面华丽
   - 红旗 Linux：北京中科红旗软件技术有限公司开发
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260821104704470.png" alt="image-20260821104704470" style="zoom: 50%;" />
+<img src="../assets/image-20260821104704470.png" alt="image-20260821104704470" style="zoom: 50%;" />
 
 
 
@@ -56,7 +56,7 @@ Windows 系统可以拥有多个盘符，如 C 盘、D 盘、E 盘
 
 Linux 没有盘符这个概念，只有一个根目录 /, 所有文件都在它下面
 
-![image-20260816121627300](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260816121627300.png)
+![image-20260816121627300](../assets/image-20260816121627300.png)
 
 ## 路径
 
@@ -68,7 +68,7 @@ Linux 没有盘符这个概念，只有一个根目录 /, 所有文件都在它�
 
 ## Linux目录结构
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260821105430154.png" alt="image-20260821105430154" style="zoom:50%;" />
+<img src="../assets/image-20260821105430154.png" alt="image-20260821105430154" style="zoom:50%;" />
 
 bin 存放二进制可执行文件
 
@@ -564,7 +564,7 @@ vim 是 vi 的加强版本，兼容 vi 的所有指令，不仅能编辑文本�
 
 #### 模式切换简图
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260816203752651.png" alt="image-20260816203752651" style="zoom:50%;" />
+<img src="../assets/image-20260816203752651.png" alt="image-20260816203752651" style="zoom:50%;" />
 
 - `vi filename` → 进入**命令模式**
 - 输入 `i/a/o` → 进入**输入模式**

@@ -130,7 +130,7 @@ docker run -d \
 
 **镜像仓库**：存储和管理镜像的平台，Docker 官方维护了一个公共仓库：[Docker Hub Container Image Library | App Containerization](https://hub.docker.com/)
 
-![image-20260823175247482](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260823175247482.png)
+![image-20260823175247482](../assets/image-20260823175247482.png)
 
 
 
@@ -146,7 +146,7 @@ docker run -d --name mysql -p 3307:3306 -e TZ=Asia/Shanghai -e MYSQL_ROOT_PASSWO
 - --name mysql ：给容器起个名字，必须唯一
 - -p 3307:3306 ：设置宿主机端口映射到容器内端口
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260823180951704.png" alt="image-20260823180951704" style="zoom: 25%;" />
+<img src="../assets/image-20260823180951704.png" alt="image-20260823180951704" style="zoom: 25%;" />
 
 - -e KEY=VALUE ：是设置环境变量，在官方网站中可以查看
 - mysql:8 ：指定运行的镜像的名字，版本
@@ -170,7 +170,7 @@ docker run -d --name mysql -p 3307:3306 -e TZ=Asia/Shanghai -e MYSQL_ROOT_PASSWO
 
 Docker 最常见的命令就是操作镜像、容器的命令，详见官方文档：https://docs.docker.com/
 
-![image-20260823201153693](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260823201153693.png)
+![image-20260823201153693](../assets/image-20260823201153693.png)
 
 
 
@@ -253,7 +253,7 @@ docker inspect redis | grep -A 3 RestartPolicy
 
 - 拉取 Nginx 镜像 (比较耗时)
 
-  <img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260823203310614.png" alt="image-20260823203310614" style="zoom: 25%;" />
+  <img src="../assets/image-20260823203310614.png" alt="image-20260823203310614" style="zoom: 25%;" />
 
 - 查看本地镜像列表
 
@@ -307,7 +307,7 @@ docker rm [-f] nginx
 
 方便我们操作容器内文件，或者方便迁移容器产生的数据
 
-![image-20260823211150203](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260823211150203.png)
+![image-20260823211150203](../assets/image-20260823211150203.png)
 
 
 
@@ -353,15 +353,15 @@ docker run -d --name 容器名 -p 宿主机端口:容器端口 -v 宿主机目�
 
 ### 数据目录
 
-![image-20260824094316793](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260824094316793.png)
+![image-20260824094316793](../assets/image-20260824094316793.png)
 
 ### 配置文件
 
-![image-20260824094408493](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260824094408493.png)
+![image-20260824094408493](../assets/image-20260824094408493.png)
 
 ### 初始化脚本
 
-![image-20260824094554635](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260824094554635.png)
+![image-20260824094554635](../assets/image-20260824094554635.png)
 
 ### 创建
 
@@ -458,13 +458,13 @@ docker run -v /host/code:/app \   # 开发时用本地挂载（改代码）
 
 构建镜像的过程其实就是把上述文件打包的过程
 
-![image-20260824113839141](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260824113839141.png)
+![image-20260824113839141](../assets/image-20260824113839141.png)
 
 
 
 ## 镜像结构
 
-![image-20260824113927764](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260824113927764.png)
+![image-20260824113927764](../assets/image-20260824113927764.png)
 
 
 
@@ -489,7 +489,7 @@ Dockerfile 就是一个文本文件，其中包含一个个的**指令 (Instruct
 
 我们可以基于 CentOS7 基础镜像，利用 Dockerfile 描述镜像结构
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260824114946363.png" alt="image-20260824114946363" style="zoom:67%;" />
+<img src="../assets/image-20260824114946363.png" alt="image-20260824114946363" style="zoom:67%;" />
 
 ```dockerfile
 # 使用 CentOS 7 作为基础镜像
@@ -530,7 +530,7 @@ docker build -t myImage:1.0 .
 
 默认情况下，所有容器都是以bridge方式连接到Docker的一个虚拟网桥上：
 
-![image-20260824131120975](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260824131120975.png)
+![image-20260824131120975](../assets/image-20260824131120975.png)
 
 ## 操作命令
 
@@ -646,15 +646,15 @@ PING mysql (172.18.0.2) 56(84) bytes of data.
 
 二是容器部署由于依赖关系存在部署顺序，手动解决依赖顺序很麻烦
 
-![image-20260825114748279](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260825114748279.png)
+![image-20260825114748279](../assets/image-20260825114748279.png)
 
 这时我们可以通过docker中的一个技术Docker Compose实现一键部署
 
 **Docker Compose** 通过一个单独的 **docker‑compose.yml** 模板文件（YAML 格式）来定义一组相关联的应用容器，帮助我们实现**多个相互关联的 Docker 容器的快速部署**
 
-![image-20260825115018499](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260825115018499.png)
+![image-20260825115018499](../assets/image-20260825115018499.png)
 
-![image-20260825115048322](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260825115048322.png)
+![image-20260825115048322](../assets/image-20260825115048322.png)
 
 
 
@@ -667,7 +667,7 @@ PING mysql (172.18.0.2) 56(84) bytes of data.
 
 1. 准备资源（tlias.sql，服务端的 jdk17、jar 包、Dockerfile，前端项目打包文件、nginx.conf）
 
-![image-20260825115720659](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260825115720659.png)
+![image-20260825115720659](../assets/image-20260825115720659.png)
 
 2. 准备 docker‑compose.yml 配置文件
 

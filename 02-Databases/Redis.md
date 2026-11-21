@@ -286,7 +286,7 @@ Redis 是一个 key‑value 的数据库，key 一般是 String 类型，不过 
 
 通过 help [command] 可以查看一个命令的具体用法，例如：
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260826204222697.png" alt="image-20260826204222697" style="zoom:50%;" />
+<img src="../assets/image-20260826204222697.png" alt="image-20260826204222697" style="zoom:50%;" />
 
 
 
@@ -355,7 +355,7 @@ String 结构是将对象序列化为 JSON 字符串后存储，当需要修改�
 
 Hash 结构可以将对象中的每个字段独立存储，可以针对单个字段做 CRUD：
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260826213456657.png" alt="image-20260826213456657" style="zoom:50%;" />
+<img src="../assets/image-20260826213456657.png" alt="image-20260826213456657" style="zoom:50%;" />
 
 
 
@@ -395,7 +395,7 @@ Redis 中的 List 类型与 Java 中的 LinkedList 类似，可以看做是一�
 - LRANGE key star end：返回一段角标范围内的所有元素
 - BLPOP 和 BRPOP：与 LPOP 和 RPOP 类似，只不过在没有元素时等待指定时间，而不是直接返回 nil
 
-![image-20260827085113000](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260827085113000.png)
+![image-20260827085113000](../assets/image-20260827085113000.png)
 
 
 
@@ -447,7 +447,7 @@ Redis 的 Set 结构与 Java 中的 HashSet 类似，可以看做是一个 value
 - SDIFF key1 key2 ... ：求 key1 与 key2 的差集
 - SUNION key1 key2 ..：求 key1 和 key2 的并集
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260827091350293.png" alt="image-20260827091350293" style="zoom: 33%;" />
+<img src="../assets/image-20260827091350293.png" alt="image-20260827091350293" style="zoom: 33%;" />
 
 
 
@@ -484,7 +484,7 @@ Redis 的 SortedSet 是一个可排序的 set 集合，与 Java 中的 TreeSet �
 
 在Redis官网中提供了各种语言的客户端，地址：https://redis.io/docs/latest/develop/clients/
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260827112640168.png" alt="image-20260827112640168" style="zoom:50%;" />
+<img src="../assets/image-20260827112640168.png" alt="image-20260827112640168" style="zoom:50%;" />
 
 
 
@@ -616,7 +616,7 @@ SpringBoot 已经提供了对 SpringDataRedis 的支持，使用非常简单：
 
 1. 引入依赖
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260827171503358.png" alt="image-20260827171503358" style="zoom:50%;" />
+<img src="../assets/image-20260827171503358.png" alt="image-20260827171503358" style="zoom:50%;" />
 
 ```xml
 <!--Redis依赖-->
@@ -682,7 +682,7 @@ public class RedisTest {
 
 RedisTemplate可以接收任意Object作为值写入Redis，只不过写入前会把Object序列化为字节形式，默认采用的是JDK序列化，得到的结果是这样的：
 
-![image-20260831093357441](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260831093357441.png)
+![image-20260831093357441](../assets/image-20260831093357441.png)
 
 缺点：
 
@@ -750,9 +750,9 @@ public void testSaveUser() {
 
 结果：
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260831100719321.png" alt="image-20260831100719321" style="zoom:50%;" />
+<img src="../assets/image-20260831100719321.png" alt="image-20260831100719321" style="zoom:50%;" />
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260831100739689.png" alt="image-20260831100739689" style="zoom:50%;" />
+<img src="../assets/image-20260831100739689.png" alt="image-20260831100739689" style="zoom:50%;" />
 
 
 
@@ -760,7 +760,7 @@ public void testSaveUser() {
 
 方案一中的JSON序列化方式可以满足我们的需求，但依然存在一些问题：
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260831102029412.png" alt="image-20260831102029412" style="zoom:50%;" />
+<img src="../assets/image-20260831102029412.png" alt="image-20260831102029412" style="zoom:50%;" />
 
 为了在反序列化是知道对象的类型，JSON序列化器会将**类的class类型**写入到json结果中，存入Redis，会带来**额外的内存开销**
 
@@ -768,7 +768,7 @@ public void testSaveUser() {
 
 为了节省内存空间，我们并不会使用 JSON 序列化器来处理 value，而是统一使用 String 序列化器，要求只能存储 String 类型的 key 和 value。当需要存储 Java 对象时，**手动完成**对象的序列化和反序列化
 
-![image-20260831102325658](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260831102325658.png)
+![image-20260831102325658](../assets/image-20260831102325658.png)
 
 
 
@@ -823,7 +823,7 @@ RedisTemplate 的两种序列化实践方案：
 
 ## 基于Session实现登录
 
-![image-20260831155126500](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260831155126500.png)
+![image-20260831155126500](../assets/image-20260831155126500.png)
 
 
 
@@ -1012,7 +1012,7 @@ session 的替代方案应该满足：
 - 内存存储
 - key、value 结构
 
-![image-20260901145912377](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260901145912377.png)
+![image-20260901145912377](../assets/image-20260901145912377.png)
 
 
 
@@ -1020,11 +1020,11 @@ session 的替代方案应该满足：
 
 ## 基于Redis实现共享Session登录
 
-![image-20260901151617305](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260901151617305.png)
+![image-20260901151617305](../assets/image-20260901151617305.png)
 
 
 
-![image-20260901151643940](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260901151643940.png)
+![image-20260901151643940](../assets/image-20260901151643940.png)
 
 
 
@@ -1220,7 +1220,7 @@ public class LoginInterceptor implements HandlerInterceptor {
 
 第二个拦截需要登录的路径，负责查询登录状态并据此判断是否拦截
 
-![image-20260902190637768](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260902190637768.png)
+![image-20260902190637768](../assets/image-20260902190637768.png)
 
 
 
@@ -1335,11 +1335,11 @@ public class MvcConfig implements WebMvcConfigurer {
 
 缓存就是数据交换的缓冲区（称作Cache），是存贮数据的临时地方，一般读写性能较高
 
-![image-20260902195719735](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260902195719735.png)
+![image-20260902195719735](../assets/image-20260902195719735.png)
 
 **作用与成本**
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260902195752026.png" alt="image-20260902195752026" style="zoom: 67%;" />
+<img src="../assets/image-20260902195752026.png" alt="image-20260902195752026" style="zoom: 67%;" />
 
 
 
@@ -1347,7 +1347,7 @@ public class MvcConfig implements WebMvcConfigurer {
 
 ## 添加Redis缓存
 
-![image-20260903170004876](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260903170004876.png)
+![image-20260903170004876](../assets/image-20260903170004876.png)
 
 
 
@@ -1440,7 +1440,7 @@ public class ShopTypeServiceImpl extends ServiceImpl<ShopTypeMapper, ShopType> i
 
 ### 主动更新策略
 
-![image-20260904104812781](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260904104812781.png)
+![image-20260904104812781](../assets/image-20260904104812781.png)
 
 后面两种方案实现起来较为复杂，而且也找不到比较好的第三方组件，所以企业里一般选择第一种方案
 
@@ -1464,7 +1464,7 @@ public class ShopTypeServiceImpl extends ServiceImpl<ShopTypeMapper, ShopType> i
 
 线程不安全的情况
 
-![image-20260904105402924](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260904105402924.png)
+![image-20260904105402924](../assets/image-20260904105402924.png)
 
 两者都会出现线程不安全的情况，但是由于**Redis读写缓存的速度非常快，达到微妙级别，而数据库操作相对较慢**
 
@@ -1530,7 +1530,7 @@ public Result update(Shop shop) {
     - 实现复杂
     - 存在误判可能
 
-![image-20260904150150644](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260904150150644.png)
+![image-20260904150150644](../assets/image-20260904150150644.png)
 
 设计上的解决方案：
 
@@ -1591,7 +1591,7 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
 
 **缓存雪崩**是指在同一时段大量的缓存 key 同时失效或者 Redis 服务宕机，导致大量请求到达数据库，带来巨大压力。
 
-![image-20260905154240678](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260905154240678.png)
+![image-20260905154240678](../assets/image-20260905154240678.png)
 
 解决方案：
 
@@ -1608,7 +1608,7 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
 
 **缓存击穿问题**也叫热点 Key 问题，就是一个被**高并发访问**并且**缓存重建业务较复杂**的 key 突然失效了，无数的请求访问会在瞬间给数据库带来巨大的冲击
 
-![image-20260905160115163](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260905160115163.png)
+![image-20260905160115163](../assets/image-20260905160115163.png)
 
  
 
@@ -1619,7 +1619,7 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
 - 互斥锁
 - 逻辑过期
 
-![image-20260905160154277](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260905160154277.png)
+![image-20260905160154277](../assets/image-20260905160154277.png)
 
 
 
@@ -1638,7 +1638,7 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
 
 需求：修改根据id查询商铺的业务，基于互斥锁方式来解决缓存击穿问题
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260905163900904.png" alt="image-20260905163900904" style="zoom:50%;" />
+<img src="../assets/image-20260905163900904.png" alt="image-20260905163900904" style="zoom:50%;" />
 
 
 
@@ -1716,7 +1716,7 @@ public class ShopServiceImpl extends ServiceImpl<ShopMapper, Shop> implements IS
 
 ### 逻辑过期解决
 
-![image-20260906151147233](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260906151147233.png)
+![image-20260906151147233](../assets/image-20260906151147233.png)
 
 
 
@@ -2456,11 +2456,11 @@ public class BloomFilterRefreshTask {
 
 全局ID生成器，是一种在**分布式系统**下用来生成全局唯一ID的工具，一般要满足下列特性：
 
-![image-20260908151333010](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260908151333010.png)
+![image-20260908151333010](../assets/image-20260908151333010.png)
 
 为了增加 ID 的安全性，我们可以不直接使用 Redis 自增的数值，而是**拼接**一些其它信息：
 
-![image-20260908151454403](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260908151454403.png)
+![image-20260908151454403](../assets/image-20260908151454403.png)
 
 ID 的组成部分：
 
@@ -2592,7 +2592,7 @@ Redis 自增 ID 策略：
 - 秒杀是否开始或结束，如果尚未开始或已经结束则无法下单
 - 库存是否充足，不足则无法下单
 
-![image-20260910185332179](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260910185332179.png)
+![image-20260910185332179](../assets/image-20260910185332179.png)
 
 
 
@@ -2660,7 +2660,7 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
 
 ## 超卖问题
 
-![image-20260910194440013](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260910194440013.png)
+![image-20260910194440013](../assets/image-20260910194440013.png)
 
 
 
@@ -2668,7 +2668,7 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
 
 超卖问题是典型的多线程安全问题，针对这一问题的常见解决方案就是加锁：
 
-![image-20260910194600349](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260910194600349.png)
+![image-20260910194600349](../assets/image-20260910194600349.png)
 
 
 
@@ -2678,11 +2678,11 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
 
 **版本号法**
 
-![image-20260910194824754](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260910194824754.png)
+![image-20260910194824754](../assets/image-20260910194824754.png)
 
 **CAS法**
 
-![image-20260910194857918](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260910194857918.png)
+![image-20260910194857918](../assets/image-20260910194857918.png)
 
 
 
@@ -2724,7 +2724,7 @@ boolean success = seckillVoucherService.update()
 
 需求：修改秒杀业务，要求同一个优惠券，一个用户只能下一单
 
-![image-20260911170925005](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260911170925005.png)
+![image-20260911170925005](../assets/image-20260911170925005.png)
 
 
 
@@ -2898,7 +2898,7 @@ public class VoucherOrderServiceImpl extends ServiceImpl<VoucherOrderMapper, Vou
 
 1. 我们将服务启动两份，端口分别为 8081 和 8082：
 
-![image-20260911193112195](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260911193112195.png)
+![image-20260911193112195](../assets/image-20260911193112195.png)
 
 2. 然后修改 nginx 的 conf 目录下的 nginx.conf 文件，配置反向代理和负载均衡：
 
@@ -2961,7 +2961,7 @@ http {
 
 ### 一人一单的安全问题
 
-![image-20260911192749261](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260911192749261.png)
+![image-20260911192749261](../assets/image-20260911192749261.png)
 
 
 
@@ -2969,7 +2969,7 @@ http {
 
 ## 分布式锁
 
-![image-20260911194821598](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260911194821598.png)
+![image-20260911194821598](../assets/image-20260911194821598.png)
 
 
 
@@ -2977,7 +2977,7 @@ http {
 
 **分布式锁：**满足分布式系统或集群模式下多进程可见并且互斥的锁
 
-![image-20260911194946840](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260911194946840.png)
+![image-20260911194946840](../assets/image-20260911194946840.png)
 
 
 
@@ -3018,7 +3018,7 @@ SET lock thread1 NX EX 10
 DEL key
 ```
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260911200835109.png" alt="image-20260911200835109" style="zoom:50%;" />
+<img src="../assets/image-20260911200835109.png" alt="image-20260911200835109" style="zoom:50%;" />
 
 
 
@@ -3122,7 +3122,7 @@ try {
 
 这时候后面的线程3就可以在线程2还在执行业务的同时也获取锁
 
-![image-20260913172810318](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260913172810318.png)
+![image-20260913172810318](../assets/image-20260913172810318.png)
 
 
 
@@ -3132,11 +3132,11 @@ try {
 
 如果是自己的，就释放；否则什么也不做
 
-![image-20260913173050086](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260913173050086.png)
+![image-20260913173050086](../assets/image-20260913173050086.png)
 
 
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260913173144611.png" alt="image-20260913173144611" style="zoom:50%;" />
+<img src="../assets/image-20260913173144611.png" alt="image-20260913173144611" style="zoom:50%;" />
 
 
 
@@ -3230,7 +3230,7 @@ public class SimpleRedisLock implements ILock{
 
 这时候后面的线程3就可以在线程2还在执行业务的同时也获取锁
 
-![image-20260914170838861](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260914170838861.png)
+![image-20260914170838861](../assets/image-20260914170838861.png)
 
 
 
@@ -3292,7 +3292,7 @@ EVAL "return redis.call('set', 'name', 'jack')" 0
 
 **key 类型参数会放入 KEYS 数组，其它参数会放入 ARGV 数组**，在脚本中可以从 KEYS 和 ARGV 数组获取这些参数：
 
-![image-20260914195537802](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260914195537802.png)
+![image-20260914195537802](../assets/image-20260914195537802.png)
 
 注意：Lua语言中数组下标从1开始
 
@@ -3328,7 +3328,7 @@ return 0
 
 **RedisTemplate调用Lua脚本**
 
-![image-20260914203817270](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260914203817270.png)
+![image-20260914203817270](../assets/image-20260914203817270.png)
 
 
 
@@ -3408,7 +3408,7 @@ public class SimpleRedisLock implements ILock{
 
 基于setnx实现的分布式锁存在下面的问题：
 
-![image-20260915090434623](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260915090434623.png)
+![image-20260915090434623](../assets/image-20260915090434623.png)
 
 
 
@@ -3420,7 +3420,7 @@ Redisson 是一个在 Redis 的基础上实现的 Java 驻内存数据网格（I
 
 它不仅提供了一系列的分布式的 Java 常用对象，还提供了许多分布式服务，其中就包含了各种分布式锁的实现。
 
-![image-20260915090700671](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260915090700671.png)
+![image-20260915090700671](../assets/image-20260915090700671.png)
 
 官网地址： https://redisson.org 
 

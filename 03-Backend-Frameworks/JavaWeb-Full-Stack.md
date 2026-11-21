@@ -8,7 +8,7 @@
 
 Spring 发展到今天已经形成了一种开发生态圈，Spring 提供了若干个子项目，每个项目用于完成特定的功能
 
-![image-20260801165402819](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260801165402819.png)
+![image-20260801165402819](../assets/image-20260801165402819.png)
 
 ### 入门程序
 
@@ -28,13 +28,13 @@ public class HelloController {
 }
 ```
 
-![image-20260801210232947](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260801210232947.png)
+![image-20260801210232947](../assets/image-20260801210232947.png)
 
 ### 入门程序剖析
 
 为什么一个main方法就将web应用启动了？
 
-![image-20260801211323560](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260801211323560.png)
+![image-20260801211323560](../assets/image-20260801211323560.png)
 
 #### 起步依赖
 
@@ -46,7 +46,7 @@ spring-boot-starter-test: 包含了单元测试所需要的常见依赖。
 
 #### 内嵌Tomcat服务器
 
-![image-20260801211726071](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260801211726071.png)
+![image-20260801211726071](../assets/image-20260801211726071.png)
 
 
 
@@ -54,7 +54,7 @@ spring-boot-starter-test: 包含了单元测试所需要的常见依赖。
 
 Hyper Text Transfer Protocol，超文本传输协议，规定了浏览器和服务器之间数据传输的规则
 
-![image-20260802130502871](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802130502871.png)
+![image-20260802130502871](../assets/image-20260802130502871.png)
 
 ### 特点
 
@@ -69,7 +69,7 @@ Hyper Text Transfer Protocol，超文本传输协议，规定了浏览器和服�
 
 ### 请求报文
 
-![image-20260802160142163](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802160142163.png)
+![image-20260802160142163](../assets/image-20260802160142163.png)
 
 **请求方式 - GET：**
 
@@ -83,7 +83,7 @@ Hyper Text Transfer Protocol，超文本传输协议，规定了浏览器和服�
 
 Web 服务器 (Tomcat) 对 HTTP 协议的请求数据进行解析，并进行了封装 (**HttpServletRequest**)，在调用 Controller 方法的时候传递给了该方法。这样，就使得程序员不必直接对协议进行操作，让 Web 开发更加便捷
 
-![image-20260802161211356](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802161211356.png)
+![image-20260802161211356](../assets/image-20260802161211356.png)
 
 ```java
 package com.guang.controller;
@@ -130,11 +130,11 @@ public class RequestController {
 
 ### 响应报文
 
-![image-20260802161350013](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802161350013.png)
+![image-20260802161350013](../assets/image-20260802161350013.png)
 
 Web 服务器 (Tomcat) 对 HTTP 协议的响应数据进行解析，并进行了封装 (**HttpServletResponse**)，在调用 Controller 方法的时候传递给了该方法。这样，就使得程序员不必直接对协议进行操作，让 Web 开发更加便捷。
 
-![image-20260802161427194](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802161427194.png)
+![image-20260802161427194](../assets/image-20260802161427194.png)
 
 #### 设置
 
@@ -269,9 +269,9 @@ public class UserController {
 
 #### 背景
 
-![image-20260802175551299](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802175551299.png)
+![image-20260802175551299](../assets/image-20260802175551299.png)
 
-![image-20260802175619363](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802175619363.png)
+![image-20260802175619363](../assets/image-20260802175619363.png)
 
 controller：控制层，接收前端发送的请求，对请求进行处理，并响应数据
 
@@ -279,13 +279,13 @@ service：业务逻辑层，处理具体的业务逻辑
 
 dao：数据访问层（Data Access Object）（持久层），负责数据访问操作，包括数据的CURD
 
-![image-20260802181221632](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802181221632.png)
+![image-20260802181221632](../assets/image-20260802181221632.png)
 
 #### 调用链路
 
 面向接口编程
 
-![image-20260802181344078](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802181344078.png)
+![image-20260802181344078](../assets/image-20260802181344078.png)
 
 
 
@@ -297,7 +297,7 @@ dao：数据访问层（Data Access Object）（持久层），负责数据访�
 
 同时service和dao也存在耦合，需要解耦
 
-![image-20260802195624578](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802195624578.png)
+![image-20260802195624578](../assets/image-20260802195624578.png)
 
 #### IOC和DI
 
@@ -307,7 +307,7 @@ dao：数据访问层（Data Access Object）（持久层），负责数据访�
 
 应用程序运行时需要什么对象，直接依赖容器为其提供（DI，依赖注入）
 
-![image-20260802200002421](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802200002421.png)
+![image-20260802200002421](../assets/image-20260802200002421.png)
 
 **控制反转**： Inversion Of Control，简称 IOC。对象的创建控制权由程序自身转移到外部（容器），这种思想称为控制反转
 
@@ -350,13 +350,13 @@ public class UserController {
 
 要把某个对象交给IOC容器管理，需要在对应的类上加上如下注解之一：
 
-![image-20260802212427329](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802212427329.png)
+![image-20260802212427329](../assets/image-20260802212427329.png)
 
 ● 前面声明 bean 的四大注解，要想生效，还需要被组件扫描注解 **@ComponentScan** 扫描。
 
 ● 该注解虽然没有显式配置，但是实际上已经包含在了启动类声明注解 **@SpringBootApplication** 中，默认扫描的范围是**启动类所在包及其子包**
 
-![image-20260802212608205](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802212608205.png)
+![image-20260802212608205](../assets/image-20260802212608205.png)
 
 
 
@@ -423,7 +423,7 @@ public class UserController {
 
 解决方案如下三种：
 
-![image-20260802213345245](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260802213345245.png)
+![image-20260802213345245](../assets/image-20260802213345245.png)
 
 @Resource 与 @Autowired 区别？
 
@@ -473,7 +473,7 @@ yml 配置文件
 - 缩进的空格数目不重要，只要相同层级的元素左侧对齐即可
 - `#` 表示注释，从这个字符一直到行尾，都会被解析器忽略
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260804163308886.png" alt="image-20260804163308886" style="zoom:50%;" />
+<img src="../assets/image-20260804163308886.png" alt="image-20260804163308886" style="zoom:50%;" />
 
 ### 定义对象 / Map 集合
 
@@ -532,7 +532,7 @@ mybatis:
 
 - 需求分析 -> 接口设计 -> 前后端并行开发 -> 测试 -> 联调
 
-![image-20260804170405230](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260804170405230.png)
+![image-20260804170405230](../assets/image-20260804170405230.png)
 
 
 
@@ -540,7 +540,7 @@ mybatis:
 
 REST（REpresentational State Transfer），表述性状态转换，它是一种软件架构风格
 
-![image-20260804183429740](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260804183429740.png)
+![image-20260804183429740](../assets/image-20260804183429740.png)
 
 注意：
 
@@ -568,7 +568,7 @@ REST 是风格，是约定方式，约定不是规定，可以打破。
 
 3．准备基础代码结构，并引入实体类 Dept 及统一的响应结果封装类 Result。
 
-![image-20260804202328187](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260804202328187.png)
+![image-20260804202328187](../assets/image-20260804202328187.png)
 
 ```java
 package com.guang.pojo;
@@ -622,9 +622,9 @@ public class Result {
 
 前端工程请求服务器的地址为[http://localhost:90/api/depts](https://link.wtturl.cn/?target=http%3A%2F%2Flocalhost%3A90%2Fapi%2Fdepts&scene=im&aid=497858&lang=zh)，是如何访问到后端的 tomcat 服务器的？
 
-![image-20260805105925021](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260805105925021.png)
+![image-20260805105925021](../assets/image-20260805105925021.png)
 
-![image-20260805105936961](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260805105936961.png)
+![image-20260805105936961](../assets/image-20260805105936961.png)
 
 反向代理是一种网络架构，通过代理服务器为后端的服务器做代理，客户端的请求直接请求代理服务器，然后转发给后端的服务器
 
@@ -632,9 +632,9 @@ public class Result {
 
 ## Nginx配置文件
 
-![image-20260805110159880](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260805110159880.png)
+![image-20260805110159880](../assets/image-20260805110159880.png)
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260805110410940.png" alt="image-20260805110410940" style="zoom:50%;" />
+<img src="../assets/image-20260805110410940.png" alt="image-20260805110410940" style="zoom:50%;" />
 
 location: 用于定义匹配路径匹配的规则。
 
@@ -731,7 +731,7 @@ public Result getInfo(@PathVariable Integer id){
 
 一个完整的请求路径，应该是类上的@RequestMapping的value属性 + 方法上的@RequestMapping
 
-![image-20260805162547604](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260805162547604.png)
+![image-20260805162547604](../assets/image-20260805162547604.png)
 
 
 
@@ -739,7 +739,7 @@ public Result getInfo(@PathVariable Integer id){
 
 ## 概述
 
-![image-20260805191726874](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260805191726874.png)
+![image-20260805191726874](../assets/image-20260805191726874.png)
 
 JUL: 这是 JavaSE 平台提供的官方日志框架，也被称为 JUL。配置相对简单，但不够灵活，性能较差
 
@@ -921,7 +921,7 @@ public class DeptController {
 
 ## 底层原理
 
-![image-20260806112912413](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260806112912413.png)
+![image-20260806112912413](../assets/image-20260806112912413.png)
 
 
 
@@ -1014,7 +1014,7 @@ public PageResult<Emp> page(Integer page, Integer pageSize) {
 
 ### 实现机制
 
-![image-20260806190424861](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260806190424861.png)
+![image-20260806190424861](../assets/image-20260806190424861.png)
 
 
 
@@ -1184,7 +1184,7 @@ public void save(Emp emp) {
 
 事务传播行为：指的就是当一个事务方法被另一个事务方法调用时，这个事务方法应该如何进行事务控制
 
-![image-20260809155927830](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260809155927830.png)
+![image-20260809155927830](../assets/image-20260809155927830.png)
 
 案例：
 
@@ -1512,7 +1512,7 @@ Mybatis 中封装查询结果，什么时候用 resultType，什么时候用 res
 
 ## 全局异常处理器
 
-![image-20260811095323413](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260811095323413.png)
+![image-20260811095323413](../assets/image-20260811095323413.png)
 
 ```java
 package com.guang.exception;
@@ -1564,13 +1564,13 @@ public class GlobalExceptionHandler {
 - 服务端会话跟踪技术：Session
 - 令牌技术
 
-![image-20260812140811168](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260812140811168.png)
+![image-20260812140811168](../assets/image-20260812140811168.png)
 
 
 
 ## Cookie
 
-![image-20260812161448615](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260812161448615.png)
+![image-20260812161448615](../assets/image-20260812161448615.png)
 
 ### 原理
 
@@ -1612,7 +1612,7 @@ public class SessionController {
 
 ## Session
 
-![image-20260812163146746](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260812163146746.png)
+![image-20260812163146746](../assets/image-20260812163146746.png)
 
 ### 原理
 
@@ -1652,7 +1652,7 @@ public class SessionController {
 
 ## 令牌
 
-![image-20260812164029132](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260812164029132.png)
+![image-20260812164029132](../assets/image-20260812164029132.png)
 
 
 
@@ -1674,7 +1674,7 @@ public class SessionController {
 
  ➢ 第三部分：Signature (签名)，防止 Token 被篡改、确保安全性。将 header、payload 融入，并加入指定密钥，通过指定签名算法计算而来
 
-![image-20260812171433724](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260812171433724.png)
+![image-20260812171433724](../assets/image-20260812171433724.png)
 
 
 
@@ -1880,7 +1880,7 @@ public class TliasWebManagementApplication {
 
 ### 流程图
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260812205036321.png" alt="image-20260812205036321" style="zoom:50%;" />
+<img src="../assets/image-20260812205036321.png" alt="image-20260812205036321" style="zoom:50%;" />
 
 ### 实现
 
@@ -1945,7 +1945,7 @@ public class TokenFilter implements Filter {
 
 ● 顺序：注解配置的 Filter，优先级是按照过滤器类名（字符串）的自然排序。
 
-![image-20260812211235595](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260812211235595.png)
+![image-20260812211235595](../assets/image-20260812211235595.png)
 
 
 
@@ -2105,7 +2105,7 @@ public void addInterceptors(InterceptorRegistry registry) {
 
 ## 执行流程
 
-![image-20260813143203630](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260813143203630.png)
+![image-20260813143203630](../assets/image-20260813143203630.png)
 
 - Filter 与 Interceptor 区别：
 
@@ -2124,7 +2124,7 @@ AOP: Aspect Oriented Programming（**面向切面编程**、面向方面编程�
 
 场景：案例中部分业务方法运行较慢，定位执行耗时较长的方法，此时需要统计每一个业务方法的执行耗时
 
-![image-20260813142910069](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260813142910069.png)
+![image-20260813142910069](../assets/image-20260813142910069.png)
 
 优势：
 
@@ -2174,7 +2174,7 @@ public class RecordTimeAspect {
 
 ## 核心概念
 
-![image-20260813165104541](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260813165104541.png)
+![image-20260813165104541](../assets/image-20260813165104541.png)
 
 
 
@@ -2182,7 +2182,7 @@ public class RecordTimeAspect {
 
 AOP底层是基于动态代理技术实现的
 
-![image-20260813165151026](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260813165151026.png)
+![image-20260813165151026](../assets/image-20260813165151026.png)
 
 
 
@@ -2438,7 +2438,7 @@ public class Thread implements Runnable {
 
 每个线程内部持有 `ThreadLocalMap`（线程本地变量）
 
-![image-20260814113029801](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260814113029801.png)
+![image-20260814113029801](../assets/image-20260814113029801.png)
 
 ### ThreadLocal 常用方法：
 
@@ -2450,7 +2450,7 @@ public class Thread implements Runnable {
 
 ### 获取当前登录员工
 
-![image-20260814113202905](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260814113202905.png)
+![image-20260814113202905](../assets/image-20260814113202905.png)
 
 1. 定义 ThreadLocal 操作的工具类，用于操作当前登录员工 ID
 
@@ -2552,11 +2552,11 @@ b．通过 @Import 注解将其导入到 IOC 容器中（四种常见方式）
 
 ### 实现方案a
 
-![image-20260814193127708](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260814193127708.png)
+![image-20260814193127708](../assets/image-20260814193127708.png)
 
 ### 实现方案b
 
-![image-20260814193225978](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260814193225978.png)
+![image-20260814193225978](../assets/image-20260814193225978.png)
 
 ```java
 package com.itheima;
@@ -2616,15 +2616,15 @@ public @interface EnableHeaderConfig {
 
 ### 源码追踪
 
-![image-20260815092546225](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815092546225.png)
+![image-20260815092546225](../assets/image-20260815092546225.png)
 
-![image-20260815092749936](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815092749936.png)
+![image-20260815092749936](../assets/image-20260815092749936.png)
 
 
 
 ### @Conditional
 
-![image-20260815095012342](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815095012342.png)
+![image-20260815095012342](../assets/image-20260815095012342.png)
 
 
 
@@ -2650,9 +2650,9 @@ public @interface EnableHeaderConfig {
 
 # 后端开发总结
 
-![image-20260816104014762](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260816104014762.png)
+![image-20260816104014762](../assets/image-20260816104014762.png)
 
-![image-20260816104047719](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260816104047719.png)
+![image-20260816104047719](../assets/image-20260816104047719.png)
 
 SpringMVC是Spring framework的一部分，提供对web程序的支持
 
@@ -2670,7 +2670,7 @@ SpringMVC + Spring framework + Mybatis就是我们常说的SSM
 
 运行 build ---> dist
 
-![image-20260821101024112](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260821101024112.png)
+![image-20260821101024112](../assets/image-20260821101024112.png)
 
 
 
@@ -2688,7 +2688,7 @@ Nginx 是一款轻量级的 Web 服务器 / 反向代理服务器及电子邮件
 
 1. 部署：将打包好的 dist 目录下的文件，复制到 nginx 安装目录的 html 目录下
 
-![image-20260821102309842](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260821102309842.png)
+![image-20260821102309842](../assets/image-20260821102309842.png)
 
 2. 启动：双击 nginx.exe 文件即可，Nginx服务器默认占用 80 端口号
 

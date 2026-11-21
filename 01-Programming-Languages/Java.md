@@ -90,7 +90,7 @@ public class UserDTO {
 
 JDBC：(Java DataBase Connectivity)，就是使用 Java 语言操作关系型数据库的一套 API
 
-![image-20260803162323391](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260803162323391.png)
+![image-20260803162323391](../assets/image-20260803162323391.png)
 
 本质：
 
@@ -143,7 +143,7 @@ public class JdbcTest {
 
 性能更高
 
-![image-20260803190008259](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260803190008259.png)
+![image-20260803190008259](../assets/image-20260803190008259.png)
 
 ### 结果集对象 - ResultSet
 

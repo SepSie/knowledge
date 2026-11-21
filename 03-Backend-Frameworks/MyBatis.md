@@ -6,7 +6,7 @@ MyBatis是一款优秀的 **持久层** 框架，用于 **简化JDBC** 的开发
 
 官网：[MyBatis 3 | 简介 – mybatis](https://mybatis.org/mybatis-3/zh_CN/index.html)
 
-![image-20260803194608636](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260803194608636.png)
+![image-20260803194608636](../assets/image-20260803194608636.png)
 
 
 
@@ -14,11 +14,11 @@ MyBatis是一款优秀的 **持久层** 框架，用于 **简化JDBC** 的开发
 
 1. 创建SpringBoot模块并添加依赖
 
-   <img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260803200105442.png" alt="image-20260803200105442" style="zoom: 67%;" />
+   <img src="../assets/image-20260803200105442.png" alt="image-20260803200105442" style="zoom: 67%;" />
 
 2. 配置MyBatis（在application.properties中的数据库连接信息）
 
-​		2. 1 设置文件编码为UTF-8<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260803200134798.png" alt="image-20260803200134798" style="zoom: 67%;" />
+​		2. 1 设置文件编码为UTF-8<img src="../assets/image-20260803200134798.png" alt="image-20260803200134798" style="zoom: 67%;" />
 
 	2. 2 填写数据库连接信息
 
@@ -137,11 +137,11 @@ Process finished with exit code 0
 
 默认在Mybatis中配置的SQL语句是不识别的，可以做如下配置：
 
-![image-20260804111731157](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260804111731157.png)
+![image-20260804111731157](../assets/image-20260804111731157.png)
 
 idea和数据库没有建立连接，不识别表信息，可以在idea中配置MySQL数据库连接
 
-![image-20260804111855755](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260804111855755.png)
+![image-20260804111855755](../assets/image-20260804111855755.png)
 
 
 
@@ -216,7 +216,7 @@ Connection getConnection() throws SQLException;
 
 C3P0、DBCP较少用，Druid和Hikari较常用
 
-![image-20260804110634406](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260804110634406.png)
+![image-20260804110634406](../assets/image-20260804110634406.png)
 
 - Druid（德鲁伊）
   - Druid 连接池是阿里巴巴开源的数据库连接池项目
@@ -354,7 +354,7 @@ class SpringbootMybatisQuickstartApplicationTests {
 2. XML 映射文件的 namespace 属性为 Mapper 接口全限定名一致。
 3. XML 映射文件中 sql 语句的 id 与 Mapper 接口中的方法名一致，并保持返回类型一致。
 
-![image-20260804155153434](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260804155153434.png)
+![image-20260804155153434](../assets/image-20260804155153434.png)
 
 ### 示例
 
@@ -427,7 +427,7 @@ class SpringbootMybatisQuickstartApplicationTests {
 
 如果没有遵守同包同名，可以配置XML映射文件的位置：
 
-![image-20260804155807849](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260804155807849.png)
+![image-20260804155807849](../assets/image-20260804155807849.png)
 
 ### MybatisX
 
@@ -443,7 +443,7 @@ class SpringbootMybatisQuickstartApplicationTests {
 
 如果实体类属性名 和 数据库表查询返回的字段名不一致，不能自动封装
 
-![image-20260805100157980](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260805100157980.png)
+![image-20260805100157980](../assets/image-20260805100157980.png)
 
 ### 不一致解决方案
 

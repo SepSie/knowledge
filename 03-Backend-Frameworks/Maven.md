@@ -12,15 +12,15 @@ Apache Maven 是一个项目管理和构建工具，它基于项目对象模型 
 
 ➤ 方便的依赖管理
 
-![image-20260730153510375](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730153510375.png)
+![image-20260730153510375](../assets/image-20260730153510375.png)
 
 ➤ 标准的项目构建流程
 
-![image-20260730153607732](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730153607732.png)
+![image-20260730153607732](../assets/image-20260730153607732.png)
 
 ➤ 统一的项目结构
 
-![image-20260730153703847](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730153703847.png)
+![image-20260730153703847](../assets/image-20260730153703847.png)
 
 
 
@@ -34,7 +34,7 @@ Apache Maven 是一个项目管理和构建工具，它基于项目对象模型 
 - 中央仓库：由 Maven 团队维护的全球唯一的。仓库地址：[https://repo1.maven.org/maven2/](https://link.wtturl.cn/?target=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2F&scene=im&aid=497858&lang=zh)
 - 远程仓库 (私服)：一般由公司团队搭建的私有仓库。
 
-![image-20260730154010256](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730154010256.png)
+![image-20260730154010256](../assets/image-20260730154010256.png)
 
 ### 安装
 
@@ -64,7 +64,7 @@ Apache Maven 是一个项目管理和构建工具，它基于项目对象模型 
 
 ### 配置
 
-![image-20260730163140898](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730163140898.png)
+![image-20260730163140898](../assets/image-20260730163140898.png)
 
 ### 坐标
 
@@ -104,11 +104,11 @@ Apache Maven 是一个项目管理和构建工具，它基于项目对象模型 
 
 方式一：File --> Project Structure --> Modules --> Import Module --> 选择 maven 项目的 pom.xml；
 
-![image-20260730164231570](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730164231570.png)
+![image-20260730164231570](../assets/image-20260730164231570.png)
 
 方式二：Maven 面板 --> + (Add Maven Projects) --> 选择 maven 项目的 pom.xml；
 
-![image-20260730164208411](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730164208411.png)
+![image-20260730164208411](../assets/image-20260730164208411.png)
 
 
 
@@ -138,9 +138,9 @@ Apache Maven 是一个项目管理和构建工具，它基于项目对象模型 
 
 排除依赖：指主动断开依赖的资源，被排除的资源**无需指定版本**
 
-![image-20260730170824803](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730170824803.png)
+![image-20260730170824803](../assets/image-20260730170824803.png)
 
-![image-20260730171013014](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730171013014.png)
+![image-20260730171013014](../assets/image-20260730171013014.png)
 
 
 
@@ -156,7 +156,7 @@ Maven 中有 3 套相互独立的生命周期：
 - default：核心工作，如：编译、测试、打包、安装、部署等。
 - site：生成报告、发布站点等。
 
-![image-20260730171305403](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730171305403.png)
+![image-20260730171305403](../assets/image-20260730171305403.png)
 
 每套生命周期包含一些阶段（phase），阶段是有顺序的，后面的阶段依赖于前面的阶段
 
@@ -184,15 +184,15 @@ install：安装项目到本地仓库
 
 阶段划分：单元测试、集成测试、系统测试、验收测试
 
-![image-20260730202016864](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730202016864.png)
+![image-20260730202016864](../assets/image-20260730202016864.png)
 
 ### 测试方法
 
 分为白盒测试、黑盒测试和灰盒测试
 
-![image-20260730202130196](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730202130196.png)
+![image-20260730202130196](../assets/image-20260730202130196.png)
 
-![image-20260730202156699](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730202156699.png)
+![image-20260730202156699](../assets/image-20260730202156699.png)
 
 
 
@@ -202,7 +202,7 @@ install：安装项目到本地仓库
 
  **JUnit**：最流行的 Java 测试框架之一，提供了一些功能，方便程序进行单元测试（第三方公司提供）
 
-![image-20260730202355342](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260730202355342.png)
+![image-20260730202355342](../assets/image-20260730202355342.png)
 
 #### 基本使用
 
@@ -248,7 +248,7 @@ JUnit单元测试的方法，**必须声明为 public void**
 
 JUnit提供了一些辅助方法，用来帮我们确定被测试的方法是否按照预期的效果正常工作，这种方式称为**断言**
 
-![image-20260731154851402](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260731154851402.png)
+![image-20260731154851402](../assets/image-20260731154851402.png)
 
 ```java
 /**
@@ -266,7 +266,7 @@ public void testGetGender() {
 
 JUnit中还提供了一些注解，常见的注解有以下几个：
 
-![image-20260731155429985](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260731155429985.png)
+![image-20260731155429985](../assets/image-20260731155429985.png)
 
 ```java
 /**
@@ -314,7 +314,7 @@ public void testGetGender2(String idcard) {
 
 ## 常见问题解决方案
 
-![image-20260731170938995](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260731170938995.png)
+![image-20260731170938995](../assets/image-20260731170938995.png)
 
 - 产生原因：由于网络原因，依赖**没有下载完整**导致的，在 maven 仓库中生成了 xxx.lastUpdated 文件，该文件不删除，不会再重新下载。
 - 解决方案:
@@ -332,9 +332,9 @@ public void testGetGender2(String idcard) {
 
 方便项目的管理维护、扩展，也方便模块间的相互引用，资源共享
 
-![image-20260815125927953](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815125927953.png)
+![image-20260815125927953](../assets/image-20260815125927953.png)
 
-![image-20260815125956180](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815125956180.png)
+![image-20260815125956180](../assets/image-20260815125956180.png)
 
 
 
@@ -346,9 +346,9 @@ public void testGetGender2(String idcard) {
 
 3．策略三：按照功能模块 + 层拆分
 
-![image-20260815130059951](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815130059951.png)
+![image-20260815130059951](../assets/image-20260815130059951.png)
 
-![image-20260815130137204](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815130137204.png)
+![image-20260815130137204](../assets/image-20260815130137204.png)
 
 
 
@@ -380,7 +380,7 @@ pom：父工程或聚合工程，该模块**不写代码，仅进行依赖管理
 
 3．在**父工程**中配置各个工程共有的依赖（子工程会自动继承父工程的依赖）
 
-![image-20260815162651775](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815162651775.png)
+![image-20260815162651775](../assets/image-20260815162651775.png)
 
 父工程pom.xml
 
@@ -421,13 +421,13 @@ pom：父工程或聚合工程，该模块**不写代码，仅进行依赖管理
 
 在maven中，可以在父工程的pom文件中通过 <dependencyManagement> 来统一管理依赖版本
 
-![image-20260815165238810](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815165238810.png)
+![image-20260815165238810](../assets/image-20260815165238810.png)
 
 
 
 ### 自定义属性
 
-![image-20260815165713615](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815165713615.png)
+![image-20260815165713615](../assets/image-20260815165713615.png)
 
 
 
@@ -435,7 +435,7 @@ pom：父工程或聚合工程，该模块**不写代码，仅进行依赖管理
 
 将多个模块组织成一个整体，同时进行项目的构建
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260815173040019.png" alt="image-20260815173040019" style="zoom:50%;" />
+<img src="../assets/image-20260815173040019.png" alt="image-20260815173040019" style="zoom:50%;" />
 
 **聚合工程**
 
@@ -482,7 +482,7 @@ maven 中可以通过 `<modules>` 设置当前聚合工程所包含的子模块�
 
 - 私服是一种特殊的远程仓库，它是架设在局域网内的仓库服务，用来代理位于外部的中央仓库，用于解决团队内部的资源共享与资源同步问题。
 
-![image-20260816102437992](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260816102437992.png)
+![image-20260816102437992](../assets/image-20260816102437992.png)
 
 - 依赖查找顺序：
   - 本地仓库
@@ -495,7 +495,7 @@ maven 中可以通过 `<modules>` 设置当前聚合工程所包含的子模块�
 
 ### 资源上传与下载
 
-![image-20260816102603836](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260816102603836.png)
+![image-20260816102603836](../assets/image-20260816102603836.png)
 
 项目版本：
 

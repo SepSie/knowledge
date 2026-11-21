@@ -31,7 +31,7 @@
 
 模型就可以像模像样地说话了
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260816212335089.png" alt="image-20260816212335089" style="zoom: 50%;" />
+<img src="../assets/image-20260816212335089.png" alt="image-20260816212335089" style="zoom: 50%;" />
 
 ## 理解意图
 
@@ -45,7 +45,7 @@
 
 并基于 “给上文、补下文” 的形式完成回答
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260816212414423.png" alt="image-20260816212414423" style="zoom:50%;" />
+<img src="../assets/image-20260816212414423.png" alt="image-20260816212414423" style="zoom:50%;" />
 
 ## 反馈择优
 
@@ -57,7 +57,7 @@
 
 这一步中我们让人们对同一问题的不同回答进行排序，然后采用**强化学习算法**进一步调整模型，使输出回答更**符合人们的期望**
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260816212502412.png" alt="image-20260816212502412" style="zoom:50%;" />
+<img src="../assets/image-20260816212502412.png" alt="image-20260816212502412" style="zoom:50%;" />
 
 
 

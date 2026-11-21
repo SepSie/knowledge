@@ -6,7 +6,7 @@
 
 #### 优势
 
-![image-20260719210614485](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260719210614485.png)
+![image-20260719210614485](../assets/image-20260719210614485.png)
 
 #### 搭建项目
 
@@ -228,7 +228,7 @@ watch(() => userInfo.value.age, (newValue) => {
 
 #### (5) 生命周期函数
 
-![image-20260720153417265](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260720153417265.png)
+![image-20260720153417265](../assets/image-20260720153417265.png)
 
 
 

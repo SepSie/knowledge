@@ -636,7 +636,7 @@ insert into user(name, age, gender) values ('睦子5', '19', '女');
 
 概念：外键用来让**两张表**的数据之间**建立联系**，从而保证数据的一致性和完整性
 
-![image-20260721210921511](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260721210921511.png)
+![image-20260721210921511](../assets/image-20260721210921511.png)
 
 #### 添加
 
@@ -698,7 +698,7 @@ ALTER TABLE 表名 ADD CONSTRAINT 外键名称 FOREIGN KEY (外键字段名) REF
 
 实现：**在多的一方建立外键，指向一的一方**
 
-![image-20260722160647193](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260722160647193.png)
+![image-20260722160647193](../assets/image-20260722160647193.png)
 
 2. 多对多
 
@@ -708,7 +708,7 @@ ALTER TABLE 表名 ADD CONSTRAINT 外键名称 FOREIGN KEY (外键字段名) REF
 
 实现：**建立第三张中间表，中间表至少包含两个外键，分别关联两方主键**
 
-![image-20260722160926995](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260722160926995.png)
+![image-20260722160926995](../assets/image-20260722160926995.png)
 
 3. 一对一
 
@@ -718,7 +718,7 @@ ALTER TABLE 表名 ADD CONSTRAINT 外键名称 FOREIGN KEY (外键字段名) REF
 
 实现：**在任意一方添加外键，关联另外一方的主键，并且设置外键为唯一的(UNIQUE)**
 
-![image-20260722161217005](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260722161217005.png)
+![image-20260722161217005](../assets/image-20260722161217005.png)
 
 
 
@@ -740,7 +740,7 @@ SELECT * FROM emp, dept WHERE emp.dept_id = dept.id;
 
 #### 连接查询
 
-![image-20260722163456979](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260722163456979.png)
+![image-20260722163456979](../assets/image-20260722163456979.png)
 
 ##### 内连接
 
@@ -1089,7 +1089,7 @@ READ UNCOMMITTED | READ COMMITTED | REPEATABLE READ | SERIALIZABLE }
 
 ### MySQL体系结构
 
-![image-20260724163231103](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260724163231103.png)
+![image-20260724163231103](../assets/image-20260724163231103.png)
 
 
 
@@ -1149,7 +1149,7 @@ xxx.ibd：xxx代表的是表名，innoDB引擎的每张表都会对应这样一�
 
 **逻辑存储结构**：
 
-![image-20260724165444089](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260724165444089.png)
+![image-20260724165444089](../assets/image-20260724165444089.png)
 
 
 
@@ -1298,7 +1298,7 @@ sudo firewall-cmd --list-ports
 
 索引（index）是帮助 MySQL**高效获取数据**的**数据结构 (有序)**。在数据之外，数据库系统还维护着满足特定查找算法的数据结构，这些数据结构以某种方式引用（指向）数据， 这样就可以在这些数据结构上实现高级查找算法，这种数据结构就是索引。
 
-![image-20260727174045758](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260727174045758.png)
+![image-20260727174045758](../assets/image-20260727174045758.png)
 
 注意：上述二叉树的索引结构只是一个示例图，并不是真正的索引结构
 
@@ -1345,7 +1345,7 @@ sudo firewall-cmd --list-ports
 2. 如果不存在主键，将使用第一个唯一（UNIQUE）索引作为聚集索引
 3. 如果表没有主键也没有合适的唯一索引，则InnoDB会自动生成一个rowid作为隐藏的聚集索引
 
-![image-20260727190220898](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260727190220898.png)
+![image-20260727190220898](../assets/image-20260727190220898.png)
 
 
 
@@ -1379,7 +1379,7 @@ DROP INDEX 索引名 ON 表名;
 SHOW GLOBAL STATUS LIKE 'Com_______';
 ```
 
-<img src="C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260727201033061.png" alt="image-20260727201033061" style="zoom: 50%;" />
+<img src="../assets/image-20260727201033061.png" alt="image-20260727201033061" style="zoom: 50%;" />
 
 
 
@@ -1439,9 +1439,9 @@ EXPLAIN 或者 DESC 命令获取MySQL如何执行SELECT语句的信息，包括�
 EXPLAIN SELECT 字段列表 FROM 表名 WHERE 条件;
 ```
 
-![image-20260728161601987](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260728161601987.png)
+![image-20260728161601987](../assets/image-20260728161601987.png)
 
-![image-20260728161639286](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260728161639286.png)
+![image-20260728161639286](../assets/image-20260728161639286.png)
 
 各个字段含义：
 
@@ -1676,7 +1676,7 @@ select count(distinct substring(email, 1, 4)) / count(*) from user;
 -- 此时选择email的前5位作为前缀索引是不错的选择
 ```
 
-![image-20260728202356319](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260728202356319.png)
+![image-20260728202356319](../assets/image-20260728202356319.png)
 
 注意：
 
@@ -1777,11 +1777,11 @@ load data local infile '/root/sql1.log' into table 表名 fields terminated by '
 
 每个页包含了2~N行数据（如果一行数据过大，会行溢出），根据主键排列
 
-![image-20260729193433433](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260729193433433.png)
+![image-20260729193433433](../assets/image-20260729193433433.png)
 
-![image-20260729193453585](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260729193453585.png)
+![image-20260729193453585](../assets/image-20260729193453585.png)
 
-![image-20260729193524193](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260729193524193.png)
+![image-20260729193524193](../assets/image-20260729193524193.png)
 
 #### 页合并
 
@@ -1791,9 +1791,9 @@ load data local infile '/root/sql1.log' into table 表名 fields terminated by '
 
 合并以优化空间使用
 
-![image-20260729193915484](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260729193915484.png)
+![image-20260729193915484](../assets/image-20260729193915484.png)
 
-![image-20260729193942276](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260729193942276.png)
+![image-20260729193942276](../assets/image-20260729193942276.png)
 
 注意：MERGE_THRESHOLD：合并页的阈值，可以自己设置，在创建表或者创建索引时指定
 
@@ -2055,7 +2055,7 @@ insert into stu_v_6 values (14, 'Tom');
 
 存储过程思想上很简单，就是数据库 SQL 语言层面的**代码封装与重用**
 
-![image-20260803140343452](C:\Users\19372\AppData\Roaming\Typora\typora-user-images\image-20260803140343452.png)
+![image-20260803140343452](../assets/image-20260803140343452.png)
 
 ### 特点
 
