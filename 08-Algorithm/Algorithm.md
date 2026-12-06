@@ -1693,3 +1693,375 @@ int main() {
 
 > 遍历顺序不确定
 
+
+
+
+
+
+
+# pair
+
+## pair 的定义和结构
+
+在 C++ 中，pair 是一个模板类，用于表示**一对值的组合**
+
+它位于`<utility>`头文件中，pair 类的定义如下：
+
+```c++
+template<class T1, class T2>
+struct pair {
+    T1 first;  // 第一个值
+    T2 second; // 第二个值
+
+    // 构造函数
+    pair();
+    pair(const T1& x, const T2& y);
+
+    // 比较运算符重载
+    bool operator==(const pair& rhs) const;
+    bool operator!=(const pair& rhs) const;
+
+    // 其他成员函数和特性
+    // ...
+};
+```
+
+pair 类模板有两个模板参数，T1 和 T2，分别表示第一个值和第二个值的类型
+
+pair 类有两个成员变量，first 和 second，分别表示第一个值和第二个值
+
+pair 类还有一些成员函数和特性，例如默认构造函数、带参数的构造函数、比较运算符重载等
+
+使用 pair 类，你可以方便地将两个值组合在一起，并进行传递、存储和操作
+
+例如，可以将两个整数组合在一起作为返回值，或者将一对值存储在容器中
+
+下面是一些使用 pair 的示例：
+
+```c++
+#include <iostream>
+#include <utility>
+
+int main() {
+    std::pair<int, double> p1(1, 3.14);
+    std::pair<char, std::string> p2('a', "hello");
+
+    std::cout << p1.first << ", " << p1.second << std::endl;
+    std::cout << p2.first << ", " << p2.second << std::endl;
+
+    return 0;
+}
+```
+
+以上代码创建了两个 pair 对象，分别包含不同类型的值。 然后，通过访问 first 和 second 成员变量，输出了这些值
+
+
+
+## pair的嵌套
+
+pair 可以进行嵌套，也就是说可以将一个 pair 对象作为另一个 pair 对象的成员
+
+通过嵌套 pair，你可以方便地组合多个值，并形成更复杂的数据结构
+
+例如，你可以创建一个三维坐标系的点，其中第 1 个维度由一个整数表示，第 2、3 个维度由一个 pair 表示 
+
+下面是一个示例代码，演示了如何嵌套使用 pair：
+
+```c++
+#include <iostream>
+#include <utility>
+
+int main() {
+    std::pair<int, int> p1(1, 2);
+    std::pair<int, std::pair<int, int>> p2(3, std::make_pair(4, 5));
+    std::pair<std::pair<int, int>, std::pair<int, int>> p3(std::make_pair(6, 7), std::make_pair(...));
+
+    std::cout << p1.first << ", " << p1.second << std::endl;
+    std::cout << p2.first << ", " << p2.second.first << ", " << p2.second.second << std::endl;
+    std::cout << p3.first.first << ", " << p3.first.second << ", " << p3.second.first << ", " << ...;
+
+    return 0;
+}
+```
+
+pair 自带的排序规则是按照 first 成员进行升序排序；如果 first 成员相等，则按照 second 成员进行升序排序
+
+这意味着当你使用标准库中的排序算法（如`std::sort`）对包含 pair 对象的容器进行排序时，会根据 pair 对象的 first 成员进行排序
+
+下面是一个示例代码，演示了如何使用 pair 进行排序：
+
+```c++
+#include <iostream>
+#include <utility>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    std::vector<std::pair<int, int>> vec;
+    vec.push_back(std::make_pair(3, 2));
+    vec.push_back(std::make_pair(1, 4));
+    vec.push_back(std::make_pair(2, 1));
+
+    std::sort(vec.begin(), vec.end());
+
+    for (const auto& p : vec) {
+        std::cout << p.first << ", " << p.second << std::endl;
+    }
+    return 0;
+}
+```
+
+在这个示例中，我们创建了一个存储 pair 对象的向量 vec，其中包含三个 pair 对象
+
+然后，我们使用`std::sort`函数对 vec 进行排序；由于 pair 对象的排序规则是按照 first 成员进行升序排序，所以排序后的结果：
+
+> 1, 4
+> 2, 1
+> 3, 2
+
+最后，我们通过遍历 vec 并输出每个 pair 对象的成员，验证了排序结果
+
+需要注意的是，如果你想按照其他排序规则对 pair 进行排序，可以**自定义比较函数或使用 lambda 表达式**来传递给排序算法
+
+这样，你可以根据自己的需求定义排序规则
+
+
+
+## 代码示例
+
+```c++
+#include <iostream>
+#include <utility>
+#include <vector>
+
+// 定义一个结构体，表示一个人的信息
+struct Person {
+    std::string name;
+    int age;
+};
+
+int main() {
+    // 创建一个存储Person对象的向量
+    std::vector<Person> people;
+
+    // 添加一些Person对象到向量中
+    people.push_back({"Alice", 25});
+    people.push_back({"Bob", 30});
+    people.push_back({"Charlie", 20});
+
+    // 创建一个存储pair的向量，每个pair包含一个Person对象和一个评分
+    std::vector<std::pair<Person, int>> scores;
+
+    // 添加一些pair到向量中
+    scores.push_back({people[0], 90});
+    scores.push_back({people[1], 85});
+    scores.push_back({people[2], 95});
+
+    // 遍历pair向量，并输出每个人的姓名、年龄和评分
+    for (const auto& pair : scores) {
+        std::cout << "Name: " << pair.first.name << std::endl;
+        std::cout << "Age: " << pair.first.age << std::endl;
+        std::cout << "Score: " << pair.second << std::endl;
+        std::cout << std::endl;
+    }
+    return 0;
+}
+```
+
+
+
+
+
+
+
+# queue
+
+## queue 队列
+
+queue 是一种**先进先出（FIFO）**的数据结构
+
+queue 提供了一组函数来操作和访问元素，但它的功能相对较简单
+
+queue 的定义和结构如下：
+
+```c++
+template <class T, class Container = deque<T>>
+class queue;
+```
+
+- T：表示存储在 queue 中的元素的类型
+- Container：表示底层容器的类型，默认为 deque。也可以使用其他容器类型，如 list。 queue 的内部实现使用了底层容器来存储元素，并且只能通过特定的函数来访问和操作元素。
+
+以下是一些 queue 的常用函数：
+
+| 函数    | 描述                 | 时间复杂度 |
+| :------ | :------------------- | :--------- |
+| push(x) | 在队尾插入元素 x     | O(1)       |
+| pop()   | 弹出队首元素         | O(1)       |
+| front() | 返回队首元素         | O(1)       |
+| back()  | 返回队尾元素         | O(1)       |
+| empty() | 检查队列是否为空     | O(1)       |
+| size()  | 返回队列中元素的个数 | O(1)       |
+
+
+
+## priority_queue 优先队列
+
+priority_queue 与普通队列不同，priority_queue 中的元素是**按照一定的优先级进行排序的**
+
+**默认情况下**，priority_queue 按照元素的值从大到小进行排序，即**最大元素位于队列的前面**
+
+priority_queue 的定义和结构如下（仅做了解即可）：
+
+```c++
+template <class T, class Container = vector<T>,
+          class Compare = less<typename Container::value_type>>
+class priority_queue;
+```
+
+- T：表示存储在 priority_queue 中的元素的类型
+- Container：表示底层容器的类型，默认为 vector。也可以使用其他容器类型，如 deque
+- Compare：表示元素之间的比较函数对象的类型，默认为 less，即按照元素的值进行比较。 priority_queue 的内部实现使用了底层容器来存储元素，并且只能通过特定的函数来访问和操作元素。
+
+以下是一些 priority_queue 的常用函数：
+
+| 函数    | 描述                      | 时间复杂度 |
+| :------ | :------------------------ | :--------- |
+| push(x) | 将元素 x 插入到优先队列中 | O(logN)    |
+| pop()   | 弹出优先队列中的顶部元素  | O(logN)    |
+| top()   | 返回优先队列中的顶部元素  | O(1)       |
+| empty() | 检查优先队列是否为空      | O(1)       |
+| size()  | 返回优先队列中元素的个数  | O(1)       |
+
+*优先队列是一个十分重要的数据结构，考察频率极高*
+
+接下来介绍几种优先队列**修改比较函数**的方法
+
+```c++
+struct Compare {
+    bool operator()(int a, int b) {
+        // 自定义的比较函数，按照逆序排列
+        return a > b;
+    }
+};
+
+int main() {
+    std::priority_queue<int, std::vector<int>, Compare> pq;
+}
+auto compare = [](int a, int b) {
+    // 自定义的比较函数，按照逆序排列
+    return a > b;
+};
+
+std::priority_queue<int, std::vector<int>, decltype(compare)> pq(compare);
+```
+
+如果优先队列中的元素类型比较简单，可以直接使用`greater<T>`来修改比较方法
+
+```c++
+priority_queue<int, vector<int>, greater<int>> pq;
+```
+
+`std::greater`函数对象定义在`<functional>`头文件中
+
+
+
+## deque 双端队列
+
+deque（双端队列）是一种容器，它允许**在两端进行高效的插入和删除操作**
+
+deque 是由一系列连续的存储块（缓冲区）组成的，每个存储块都存储了多个元素
+
+这使得 deque 能够在两端进行快速的插入和删除操作，而不需要移动其他元素
+
+deque 的定义和结构如下（仅做了解即可）：
+
+```c++
+template <class T, class Allocator = allocator<T>>
+class deque;
+```
+
+- T：表示存储在 deque 中的元素的类型。
+- Allocator：表示用于分配内存的分配器类型，默认为 allocator。 deque 的内部实现使用了一系列的存储块（缓冲区），每个存储块存储了多个元素，并且通过指针进行连接。这种设计使得在两端进行插入和删除操作的时间复杂度为常数时间，即 O (1)。 后续的算法课中的 “单调队列” 将使用双端队列来实现。单纯考察双端队列的并不常见。
+
+| 函数          | 描述                    | 时间复杂度 |
+| :------------ | :---------------------- | :--------- |
+| push_back(x)  | 在尾部插入元素 x        | 平摊 O (1) |
+| push_front(x) | 在头部插入元素 x        | 平摊 O (1) |
+| pop_back()    | 弹出尾部元素            | 平摊 O (1) |
+| pop_front()   | 弹出头部元素            | 平摊 O (1) |
+| front()       | 返回头部元素            | O(1)       |
+| back()        | 返回尾部元素            | O(1)       |
+| empty()       | 检查 deque 是否为空     | O(1)       |
+| size()        | 返回 deque 中元素的个数 | O(1)       |
+| clear()       | 清空 deque 中的所有元素 | O(N)       |
+
+
+
+## 例题讲解
+
+### CLZ银行问题
+
+> lanqiaoOJ 1113
+
+<img src="D:\Skills\knowledge\assets\image-20261205174921123.png" alt="image-20261205174921123" style="zoom:50%;" /><img src="D:\Skills\knowledge\assets\image-20261205174945531.png" alt="image-20261205174921123" style="zoom:50%;" />
+
+
+
+#### 思路
+
+两个队列进行操作，每次循环用三个参数记录（操作类型、人名、队列名），根据参数进行对应的队列操作即可
+
+
+
+#### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+queue<string> V;
+queue<string> N;
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  int n;
+  cin >> n;
+
+  // 读入n次指令
+  for (int i = 0; i < n; i++) {
+    string type, name, qName; // 指令类型，人名，队列名
+    cin >> type;
+    if (type == "IN") {
+      cin >> name >> qName;
+      if (qName == "V") {
+        V.push(name);
+      } else {
+        N.push(name);
+      }
+    } else {
+      cin >> qName;
+      if (qName == "V") {
+        V.pop();
+      } else {
+        N.pop();
+      }
+    }
+    
+  }
+
+  // 输出
+  while (!V.empty()) {
+    cout << V.front() << endl;
+    V.pop();
+  }
+  while (!N.empty()) {
+    cout << N.front() << endl;
+    N.pop();
+  }
+  return 0;
+}
+```
+
+
+
