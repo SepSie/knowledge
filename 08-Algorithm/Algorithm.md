@@ -1658,7 +1658,7 @@ int main() {
 
 
 
-#### unordered_map 示例
+### unordered_map 示例
 
 ```c++
 #include <iostream>
@@ -2065,3 +2065,984 @@ int main() {
 
 
 
+
+
+### 合并果子
+
+> lanqiaoOJ 741
+
+<img src="D:\Skills\knowledge\assets\image-20261206153125396.png" alt="image-20261206153125396" style="zoom: 45%;" /><img src="D:\Skills\knowledge\assets\image-20261206153157375.png" alt="image-20261206153157375" style="zoom:67%;" />
+
+
+
+#### 思路
+
+用优先队列，每次取最小的两个相加，然后把相加的结果放回去
+
+
+
+#### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+priority_queue<int, vector<int>, greater<int>> Q;
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  int n, x;
+  cin >> n;
+  for (int i = 0; i < n; i++) {
+    cin >> x;
+    Q.push(x);
+  }
+
+  // 耗费体力值
+  int ret = 0;
+  // 搬n-1次
+  while (--n) {
+    int first, second;
+    first = Q.top();
+    Q.pop();
+    second = Q.top();
+    Q.pop();
+    ret += first + second;
+    Q.push(first + second);
+  }
+  // 输出
+  cout << ret;
+  return 0;
+}
+```
+
+
+
+
+
+
+
+# set
+
+## set 集合
+
+set 是一种容器，用于存储一组唯一的元素，并按照一定的排序规则进行排序
+
+set 中的元素是**按照升序排序的，默认情况下**，它使用元素的比较运算符（<）来进行排序
+
+set 的定义和结构如下：
+
+```c++
+template <class Key, class Compare = less<Key>,
+          class Allocator = allocator<Key>>
+class set;
+```
+
+- Key：表示存储在 set 中的元素的类型。
+- Compare：表示元素之间的比较函数对象的类型，默认为 less，即按照元素的值进行比较
+- Allocator：表示用于分配内存的分配器类型，默认为 allocator
+
+set 的内部实现使用了红黑树（一种自平衡的二叉搜索树）来存储元素，并保持元素的有序性
+
+这使得在 set 中插入、删除和查找元素的时间复杂度都是对数时间，即 O (log n)
+
+set 中的元素是**唯一的，即不允许重复的元素存在**；当插入一个重复的元素时，set 会自动忽略该元素。
+
+| 函数        | 描述                             | 平均时间复杂度 | 最坏时间复杂度 |
+| :---------- | :------------------------------- | :------------- | :------------- |
+| insert      | 向集合中插入元素                 | O(log n)       | O(log n)       |
+| erase       | 从集合中移除元素                 | O(log n)       | O(log n)       |
+| find        | 查找集合中的元素                 | O(log n)       | O(log n)       |
+| lower_bound | 返回第一个不小于给定值的迭代器   | O(log n)       | O(log n)       |
+| upper_bound | 返回第一个大于给定值的迭代器     | O(log n)       | O(log n)       |
+| size        | 返回集合中元素的数量             | O(1)           | O(1)           |
+| empty       | 检查集合是否为空                 | O(1)           | O(1)           |
+| clear       | 清空集合                         | O(n)           | O(n)           |
+| begin       | 返回指向集合起始位置的迭代器     | O(1)           | O(1)           |
+| end         | 返回指向集合末尾位置的迭代器     | O(1)           | O(1)           |
+| rbegin      | 返回指向集合末尾位置的逆向迭代器 | O(1)           | O(1)           |
+| rend        | 返回指向集合起始位置的逆向迭代器 | O(1)           | O(1)           |
+
+**修改 set 比较方法**的常见手段，后面的 multiset 类似
+
+```c++
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    set<int, greater<int>> mySet;
+    mySet.insert(25);
+    mySet.insert(17);
+    mySet.insert(39);
+    mySet.insert(42);
+    for (const auto& elem : mySet) {
+        cout << elem << " ";
+    }
+    cout << endl;
+    return 0;
+}
+```
+
+> 输出：
+>
+> 42 39 25 17
+
+```c++
+#include <iostream>
+#include <set>
+using namespace std;
+
+struct MyCompare {
+    bool operator()(const int& a, const int& b) const {
+        // 自定义比较逻辑
+        return a > b; // 改为逆序
+    }
+};
+int main() {
+    set<int, MyCompare> mySet;
+    mySet.insert(25);
+    mySet.insert(17);
+    mySet.insert(39);
+    mySet.insert(42);
+    for (const auto& elem : mySet) {
+        cout << elem << " ";
+    }
+    cout << endl;
+    return 0;
+}
+```
+
+> 输出：
+>
+> 42 39 25 17
+
+
+
+## multiset 多重集合
+
+multiset 是一种容器，它与 set 类似，用于存储一组元素，并按照一定的排序规则进行排序
+
+不同之处在于，multiset 容器**允许存储重复的元素**
+
+multiset 的定义和结构与 set 类似，如下所示：
+
+```c++
+template <class Key, class Compare = less<Key>,
+          class Allocator = allocator<Key>>
+class multiset;
+```
+
+- Key：表示存储在 multiset 中的元素的类型
+- Compare：表示元素之间的比较函数对象的类型，默认为 less，即按照元素的值进行比较
+- Allocator：表示用于分配内存的分配器类型，默认为 allocator
+
+multiset 的内部实现也使用红黑树来存储元素，并保持元素的有序性
+
+与 set 不同的是，multiset 中的元素可以重复出现
+
+| 函数        | 描述                                 | 平均时间复杂度 | 最坏时间复杂度 |
+| :---------- | :----------------------------------- | :------------- | :------------- |
+| insert      | 向多重集合中插入元素                 | O(log n)       | O(log n)       |
+| erase       | 从多重集合中移除元素                 | O(log n)       | O(log n)       |
+| find        | 查找多重集合中的元素                 | O(log n)       | O(log n)       |
+| lower_bound | 返回第一个不小于给定值的迭代器       | O(log n)       | O(log n)       |
+| upper_bound | 返回第一个大于给定值的迭代器         | O(log n)       | O(log n)       |
+| size        | 返回多重集合中元素的数量             | O(1)           | O(1)           |
+| empty       | 检查多重集合是否为空                 | O(1)           | O(1)           |
+| clear       | 清空多重集合                         | O(n)           | O(n)           |
+| begin       | 返回指向多重集合起始位置的迭代器     | O(1)           | O(1)           |
+| end         | 返回指向多重集合末尾位置的迭代器     | O(1)           | O(1)           |
+| rbegin      | 返回指向多重集合末尾位置的逆向迭代器 | O(1)           | O(1)           |
+| rend        | 返回指向多重集合起始位置的逆向迭代器 | O(1)           | O(1)           |
+
+
+
+## unordered_set 无序集合
+
+unordered_set 是一种容器，用于存储一组唯一的元素，并且**没有特定的顺序**
+
+unordered_set 容器使用哈希表来实现元素的存储和访问，因此元素的插入、删除和查找的时间复杂度都是常数时间，即 O (1)
+
+unordered_set 的定义和结构如下：
+
+```c++
+template <class Key, class Hash = hash<Key>,
+          class KeyEqual = equal_to<Key>,
+          class Allocator = allocator<Key>>
+class unordered_set;
+```
+
+- Key：表示存储在 unordered_set 中的元素的类型
+- Hash：表示用于计算元素哈希值的哈希函数对象的类型，默认为 hash，使用 Key 类型的默认哈希函数
+- KeyEqual：表示用于比较元素是否相等的函数对象的类型，默认为 equal_to，使用 Key 类型的默认相等比较函数
+- Allocator：表示用于分配内存的分配器类型，默认为 allocator
+
+unordered_set 中的元素是**唯一的，即不允许重复的元素存在**；当插入一个重复的元素时，unordered_set 会自动忽略该元素。
+
+| 函数   | 描述                       | 平均时间复杂度 | 最坏时间复杂度 |
+| :----- | :------------------------- | :------------- | :------------- |
+| insert | 向无序集合中插入元素       | O(1)           | O(n)           |
+| erase  | 从无序集合中移除元素       | O(1)           | O(n)           |
+| find   | 查找无序集合中的元素       | O(1)           | O(n)           |
+| count  | 返回元素在集合中的出现次数 | O(1)           | O(n)           |
+| size   | 返回无序集合中元素的数量   | O(1)           | O(1)           |
+
+这些时间复杂度是基于哈希函数的性能和哈希冲突的情况来计算的
+
+平均情况下，unordered_set 的插入、查找和移除操作都具有常数时间复杂度 O (1)
+
+然而，在最坏情况下，这些操作的时间复杂度可能为 O (n)，其中 n 是无序集合中的元素数量。最坏情况通常发生在哈希冲突较为严重的情况下，导致需要线性探测或链式解决冲突，从而影响性能
+
+**所以我们一般情况下不会使用 unordered_set，而选择使用复杂度更稳定的 set**
+
+
+
+## 代码示例
+
+#### set 示例代码
+
+```c++
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    set<int> mySet;
+    // 插入元素
+    mySet.insert(5);
+    mySet.insert(2);
+    mySet.insert(8);
+    mySet.insert(2); // 重复元素
+
+    // 遍历集合
+    cout << "Set elements: ";
+    for (const auto& elem : mySet) {
+        cout << elem << " ";
+    }
+    cout << endl;
+
+    // 查找元素
+    int searchValue = 5;
+    auto it = mySet.find(searchValue);
+    if (it != mySet.end()) {
+        cout << searchValue << " found in the set." << endl;
+    } else {
+        cout << searchValue << " not found in the set." << endl;
+    }
+
+    // 移除元素
+    int removeValue = 2;
+    mySet.erase(removeValue);
+    // 再次遍历集合
+    cout << "Set elements after removal: ";
+    for (const auto& elem : mySet) {
+        cout << elem << " ";
+    }
+    cout << endl;
+
+    // 清空集合
+    mySet.clear();
+    // 检查集合是否为空
+    if (mySet.empty()) {
+        cout << "Set is empty." << endl;
+    } else {
+        cout << "Set is not empty." << endl;
+    }
+    return 0;
+}
+```
+
+> 输出：
+>
+> Set elements: 2 5 8 
+> 5 found in the set.
+> Set elements after removal: 5 8 
+> Set is empty.
+
+
+
+#### multiset 示例代码
+
+```c++
+#include <iostream>
+#include <set>
+using namespace std;
+
+int main() {
+    multiset<int> myMultiset;
+    // 插入元素
+    myMultiset.insert(5);
+    myMultiset.insert(2);
+    myMultiset.insert(8);
+    myMultiset.insert(2); // 允许重复元素
+
+    // 遍历多重集合
+    cout << "Multiset elements: ";
+    for (const auto& elem : myMultiset) {
+        cout << elem << " ";
+    }
+    cout << endl;
+
+    // 查找元素
+    int searchValue = 5;
+    auto range = myMultiset.equal_range(searchValue);
+    if (range.first != range.second) {
+        cout << searchValue << " found in the multiset." << endl;
+    } else {
+        cout << searchValue << " not found in the multiset." << endl;
+    }
+
+    // 移除元素
+    int removeValue = 2;
+    myMultiset.erase(removeValue);
+    // 再次遍历多重集合
+    cout << "Multiset elements after removal: ";
+    for (const auto& elem : myMultiset) {
+        cout << elem << " ";
+    }
+    cout << endl;
+
+    // 清空多重集合
+    myMultiset.clear();
+    // 检查多重集合是否为空
+    if (myMultiset.empty()) {
+        cout << "Multiset is empty." << endl;
+    } else {
+        cout << "Multiset is not empty." << endl;
+    }
+    return 0;
+}
+```
+
+> 输出：
+>
+> Multiset elements: 2 2 5 8 
+> 5 found in the multiset.
+> Multiset elements after removal: 5 8 
+> Multiset is empty.
+
+
+
+#### unordered_set 示例代码
+
+```c++
+#include <iostream>
+#include <unordered_set>
+using namespace std;
+
+int main() {
+    unordered_set<int> myUnorderedSet;
+    // 插入元素
+    myUnorderedSet.insert(5);
+    myUnorderedSet.insert(2);
+    myUnorderedSet.insert(8);
+    myUnorderedSet.insert(2); // 重复元素
+
+    // 遍历无序集合
+    cout << "Unordered set elements: ";
+    for (const auto& elem : myUnorderedSet) {
+        cout << elem << " ";
+    }
+    cout << endl;
+
+    // 查找元素
+    int searchValue = 5;
+    auto it = myUnorderedSet.find(searchValue);
+    if (it != myUnorderedSet.end()) {
+        cout << searchValue << " found in the unordered set." << endl;
+    } else {
+        cout << searchValue << " not found in the unordered set." << endl;
+    }
+
+    // 移除元素
+    int removeValue = 2;
+    myUnorderedSet.erase(removeValue);
+    // 再次遍历无序集合
+    cout << "Unordered set elements after removal: ";
+    for (const auto& elem : myUnorderedSet) {
+        cout << elem << " ";
+    }
+    cout << endl;
+
+    // 清空无序集合
+    myUnorderedSet.clear();
+    // 检查无序集合是否为空
+    if (myUnorderedSet.empty()) {
+        cout << "Unordered set is empty." << endl;
+    } else {
+        cout << "Unordered set is not empty." << endl;
+    }
+    return 0;
+}
+```
+
+> 输出：
+>
+> 顺序不固定，哈希表无序
+
+
+
+
+
+
+
+# stack
+
+## stack 的定义和结构 
+
+stack 是一种**后进先出（LIFO）的数据结构**，使用前需要包含头文件`<stack>`
+
+stack 提供了一组函数来操作和访问元素，但它的功能相对较简单
+
+stack 的定义和结构如下（仅作了解即可）：
+
+```c++
+template <class T, class Container = deque<T>>
+class stack;
+```
+
+
+
+## stack 的常用函数
+
+| 函数    | 描述               | 时间复杂度 |
+| :------ | :----------------- | :--------- |
+| push(x) | 在栈顶插入元素 x   | O(1)       |
+| pop()   | 弹出栈顶元素       | O(1)       |
+| top()   | 返回栈顶元素       | O(1)       |
+| empty() | 检查栈是否为空     | O(1)       |
+| size()  | 返回栈中元素的个数 | O(1)       |
+
+tips：如果将一个数组的元素依次放入栈，再依次取出，则可以将数组翻转
+
+
+
+## 代码示例
+
+```c++
+#include <iostream>
+#include <stack>
+
+using namespace std;
+
+int main() {
+    stack<int> myStack;
+    // 向栈中插入元素
+    myStack.push(10);
+    myStack.push(20);
+    myStack.push(30);
+    myStack.push(40);
+
+    // 获取栈顶元素
+    cout << "栈顶元素：" << myStack.top() << endl;
+    // 弹出栈顶元素
+    myStack.pop();
+
+    // 再次获取栈顶元素
+    cout << "弹出一个元素后的栈顶元素：" << myStack.top() << endl;
+
+    // 检查栈是否为空
+    if (myStack.empty()) {
+        cout << "栈为空" << endl;
+    } else {
+        cout << "栈不为空" << endl;
+    }
+
+    // 获取栈的大小
+    cout << "栈的大小：" << myStack.size() << endl;
+
+    return 0;
+}
+```
+
+> 输出：
+>
+> 栈顶元素：40
+> 弹出一个元素后的栈顶元素：30
+> 栈不为空
+> 栈的大小：3
+
+
+
+
+
+
+
+# vector
+
+## vector 的定义和特性
+
+在 C++ 中，vector 是一个动态数组容器，可以存储一系列相同类型的元素，它是标准库`<vector>`中定义的模板类
+
+vector 的定义和结构非常简单，它由以下几个重要的部分组成： 
+
+**模板类声明**：vector 是一个模板类，因此在使用之前需要包含头文件`<vector>`
+
+声明一个 vector 对象的通用语法如下：`std::vector<T> vec;` 这里的 T 是要存储在 vector 中的元素类型
+
+**容器大小**：vector 是一个动态数组，可以根据需要自动调整大小，它会根据元素的数量动态分配内存空间
+
+**元素访问**：可以通过索引来访问 vector 中的元素；索引从 0 开始，最后一个元素的索引是 `size()-1`；可以使用 `[]` 运算符或 `at()` 函数来访问元素。
+
+**元素添加和删除**：可以使用 `push_back()` 函数在 vector 的末尾添加元素，使用 `pop_back()` 函数删除末尾的元素；还可以使用 `insert()` 函数在指定位置插入元素，使用 `erase()` 函数删除指定位置的元素。
+
+**容器大小管理**：可以使用 `size()` 函数获取 vector 中元素的数量，使用 `empty()` 函数检查 vector 是否为空。还可以使用 `resize()` 函数调整 vector 的大小。
+
+**迭代器**：vector 提供了迭代器，可以用于遍历容器中的元素；可以使用 `begin()` 函数获取第一个元素的迭代器，使用 `end()` 函数获取指向最后一个元素之后位置的迭代器。
+
+
+
+## vector 的常用函数
+
+| 函数        | 说明                                         |
+| :---------- | :------------------------------------------- |
+| push_back() | 将元素添加到 vector 的末尾                   |
+| pop_back()  | 删除 vector 末尾的元素                       |
+| begin()     | 返回指向 vector 第一个元素的迭代器           |
+| end()       | 返回指向 vector 最后一个元素之后位置的迭代器 |
+
+示例：
+
+```c++
+std::vector<int> vec = {10, 20, 30};
+for (auto it = vec.begin(); it != vec.end(); ++it) {
+    std::cout << *it << " ";
+}
+```
+
+
+
+## vector 排序去重 
+
+排序： 要对 vector 进行排序，可以使用标准库中的 `std::sort` 函数；该函数位于头文件`<algorithm>`中
+
+```c++
+#include <algorithm>
+std::vector<T> vec = {...};
+std::sort(vec.begin(), vec.end());
+```
+
+这里的 T 是 vector 中元素的类型
+
+`std::sort` 函数接受两个迭代器参数，表示要排序的范围
+
+`vec.begin()` 返回指向 vector 第一个元素的迭代器 `vec.end()` 返回指向最后一个元素之后位置的迭代器
+
+排序示例代码：
+
+```c++
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    std::vector<int> vec = {5, 2, 8, 1, 9};
+    std::sort(vec.begin(), vec.end());
+
+    for (const auto& num : vec) {
+        std::cout << num << " ";
+    }
+    return 0;
+}
+```
+
+> 输出：
+>
+> 1 2 5 8 9
+
+去重： 要去除 vector 中的重复元素，可以使用 `std::unique` 函数；该函数位于头文件`<algorithm>`中
+
+```c++
+#include <algorithm>
+std::vector<T> vec = {...};
+std::sort(vec.begin(), vec.end());
+auto last = std::unique(vec.begin(), vec.end());
+vec.erase(last, vec.end());
+```
+
+首先，需要对 vector 进行排序，以便相同的元素相邻
+
+然后，`std::unique` 函数将重复的元素移动到 vector 的末尾，并返回一个指向不重复元素的迭代器
+
+最后，可以使用 `vec.erase` 函数将重复元素从 vector 中删除
+
+去重示例代码：
+
+```c++
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    std::vector<int> vec = {2, 1, 3, 2, 4, 1, 5, 4};
+    std::sort(vec.begin(), vec.end());
+    auto last = std::unique(vec.begin(), vec.end());
+    vec.erase(last, vec.end());
+
+    for (const auto& num : vec) {
+        std::cout << num << " ";
+    }
+    return 0;
+}
+```
+
+> 输出：
+>
+> 1 2 3 4 5
+
+综合示例：
+
+```c++
+#include <iostream>
+#include <vector>
+#include <algorithm>
+
+int main() {
+    // 创建一个空的 std::vector 对象
+    std::vector<int> numbers;
+    // 向向量中添加元素
+    numbers.push_back(5);
+    numbers.push_back(2);
+    numbers.push_back(8);
+    numbers.push_back(5);
+    numbers.push_back(1);
+    numbers.push_back(2);
+    numbers.push_back(9);
+    numbers.push_back(8);
+
+    // 打印向量中的元素
+    std::cout << "原始向量中的元素：";
+    for (const auto& number : numbers) {
+        std::cout << number << " ";
+    }
+    std::cout << std::endl;
+
+    // 对向量进行排序
+    std::sort(numbers.begin(), numbers.end());
+    // 打印排序后的向量
+    std::cout << "排序后的向量：";
+    for (const auto& number : numbers) {
+        std::cout << number << " ";
+    }
+    std::cout << std::endl;
+
+    // 去除重复元素
+    numbers.erase(std::unique(numbers.begin(), numbers.end()), numbers.end());
+    // 打印去重后的向量
+    std::cout << "去重后的向量：";
+    for (const auto& number : numbers) {
+        std::cout << number << " ";
+    }
+    std::cout << std::endl;
+
+    // 向向量中插入元素
+    numbers.insert(numbers.begin() + 2, 3);
+    // 打印插入元素后的向量
+    std::cout << "插入元素后的向量：";
+    for (const auto& number : numbers) {
+        std::cout << number << " ";
+    }
+    std::cout << std::endl;
+
+    // 删除向量中的某个元素
+    numbers.erase(numbers.begin() + 4);
+    // 打印删除元素后的向量
+    std::cout << "删除元素后的向量：";
+    for (const auto& number : numbers) {
+        std::cout << number << " ";
+    }
+    std::cout << std::endl;
+
+    // 检查向量是否为空
+    if (numbers.empty()) {
+        std::cout << "向量为空" << std::endl;
+    } else {
+        std::cout << "向量不为空" << std::endl;
+    }
+
+    // 获取向量的大小
+    std::cout << "向量的大小：" << numbers.size() << std::endl;
+    // 清空向量
+    numbers.clear();
+    // 检查向量是否为空
+    if (numbers.empty()) {
+        std::cout << "向量为空" << std::endl;
+    } else {
+        std::cout << "向量不为空" << std::endl;
+    }
+
+    return 0;
+}
+```
+
+> 输出：
+>
+> 原始向量中的元素：5 2 8 5 1 2 9 8 
+> 排序后的向量：1 2 2 5 5 8 8 9 
+> 去重后的向量：1 2 5 8 9 
+> 插入元素后的向量：1 2 3 5 8 9 
+> 删除元素后的向量：1 2 3 5 9 
+> 向量不为空
+> 向量的大小：5
+> 向量为空
+
+
+
+
+
+
+
+# 总结练习
+
+## 小蓝吃糖果
+
+> lanqiaoOJ 1924
+
+<img src="D:\Skills\knowledge\assets\image-20261206200434802.png" alt="image-20261206200434802" style="zoom:67%;" />
+
+
+
+### 思路：鸽巢原理
+
+这是一个经典的"相邻不能相同"重排问题，核心结论是：
+
+> 设糖果总数为 `sum`，数量最多的一种有 `max` 个
+> **能吃完的充要条件是：`max <= sum - max + 1`，即 `max <= (sum + 1) / 2`**
+
+*为什么？*
+
+把数量最多的那种糖果先排开：
+
+```
+A _ A _ A _ ... _ A
+```
+
+假设最多的是 `max` 个 A，它们之间（以及两端）共有 `max + 1` 个"空隙"
+
+为了让 A 不相邻，**其他所有糖果的数量**（`sum - max`）必须足够填满这些空隙（至少 `max - 1` 个空隙即可，因为两端可空）
+
+等价于：`sum - max >= max - 1`，即 `2 * max <= sum + 1`，也就是 `max <= (sum + 1) / 2`
+
+
+
+### 验证样例
+
+`4 1 1`：sum = 6，max = 4。
+`(6+1)/2 = 3`，而 `4 > 3` → 不满足 → 输出 `No`。✔
+
+再比如 `3 3`：sum = 6，max = 3，`(6+1)/2 = 3`，`3 <= 3` → `Yes`（如 `A B A B A B`）。
+
+
+
+### 代码
+
+```c++
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    long long sum = 0, mx = 0;
+    for (int i = 0; i < n; i++) {
+        long long x;
+        cin >> x;
+        sum += x;
+        mx = max(mx, x);
+    }
+    if (mx <= (sum + 1) / 2)
+        cout << "Yes" << endl;
+    else
+        cout << "No" << endl;
+    return 0;
+}
+```
+
+也可以直接用优先队列取mx
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+priority_queue<int> rq;
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  ll sum = 0;
+  int n; cin >> n;
+  while (n--) {
+    int x; cin >> x;
+    sum += x;
+    rq.push(x);
+  }
+
+  int mx = rq.top();
+  string ret = (sum - mx >= mx - 1) ? "Yes" : "No";
+  cout << ret;
+  return 0;
+}
+```
+
+
+
+### 注意点
+
+- `sum` 最大可达 `n * mi ≈ 10^12`，**必须用 `long long`**，`int` 会溢出
+- 用 `(sum + 1) / 2` 而不是 `sum / 2` 做整除，避免奇偶误差
+- 时间复杂度 `O(n)`，空间 `O(1)`，适合 `n` 到 `10^6` 的规模
+
+一句话总结：**看最多的那种糖果是否超过总数的一半（向上取整），超过就无解**
+
+
+
+
+
+## 小蓝的括号串1
+
+> lanqiaoOJ 2490
+
+<img src="D:\Skills\knowledge\assets\image-20261206202134185.png" alt="image-20261206202134185" style="zoom:67%;" />
+
+
+
+### 思路
+
+用栈，遇见 `(` 就入栈，遇见 `)` 就去看栈顶有没有可以匹配的 `(` ，有就把这个 `(` 出栈继续循环，没有就说明这个串不合法；最后看栈里面还有没有内容，如果有就说明这个串不合法
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+stack<char> st;
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  bool flag = true;
+  int n; cin >> n;
+  for (int i = 0; i < n; i++) {
+    char ch; cin >> ch;
+    if (ch == '(') {
+      st.push(ch);
+    } else {
+      if (st.empty()) flag = false;
+      else st.pop();
+    }
+  }
+
+  if (!st.empty()) flag = false;
+  
+  string ret = flag ? "Yes" : "No";
+  cout << ret;
+
+  return 0;
+}
+```
+
+
+
+
+
+## 快递分拣
+
+> lanqiaoOJ 1531
+
+<img src="D:\Skills\knowledge\assets\image-20261206204752633.png" alt="image-20261206204752633" style="zoom: 67%;" /><img src="D:\Skills\knowledge\assets\image-20261206204821891.png" alt="image-20261206204821891" style="zoom:50%;" />
+
+
+
+### 思路
+
+用 `map<string, vector<string>>` 存城市和单号的对应关系，再用一个 `vector<string>` 存输入的城市以便按输入城市顺序输出结果
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+map<string, vector<string>> mp;
+vector<string> citys;
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  int n; cin >> n;
+  for (int i = 0; i < n; i++) {
+    string num, city;
+    cin >> num >> city;
+    // 如果是第一次见这个city，就把city插入citys
+    if (!mp.count(city)) {
+      citys.push_back(city);
+    }
+    mp[city].push_back(num);
+  }
+
+  // 按输入顺序输出
+  for (auto &city : citys) {
+    cout << city << " " << mp[city].size() << endl;
+    for (auto &num : mp[city]) {
+      cout << num << endl;
+    }
+  }
+
+  return 0;
+}
+```
+
+
+
+
+
+
+
+# 差分
+
+## 差分的原理和特点
+
+对于一个数组`a[]`，差分数组`diff[]`的定义是：
+
+\(diff[i] = a[i] - a[i - 1]\)
+
+对差分数组做前缀和可以还原为原数组：
+$$
+\begin{align*} &diff[1] + diff[2] + diff[3] + \dots + diff[i] \\ =\ &a[1] + (a[2] - a[1]) + (a[3] - a[2]) + \dots + (a[i] - a[i - 1]) \\ =\ &a[i] \end{align*}
+$$
+利用差分数组可以实现快速的区间修改，下面是将区间\([l, r]\)都加上x的方法：
+
+```c++
+diff[l] += x;
+diff[r + 1] -= x;
+```
+
+在修改完成后，需要做前缀和恢复为原数组，所以上面这段代码的含义是： 
+
+`diff[l] += x` 表示将区间\([l, n]\)都加上x，但是是\([r + 1, n]\)我们并不想加x，所以再将\([r + 1, n]\)减去x即可
+
+但是注意，差分数组不能实现 “边修改边查询（区间和）”，只能实现 “多次修改完次查询”
+
+如果要实现 “边修改边查询” 需要使用树状数组、线段树等数据结构
+
+
+
+## 差分的实现
+
+直接用循环 \(O(n)\) 实现即可，注意这里建议使得 \(a[0] = 0\)，下标从 1 开始。
+
+```c++
+for(int i = 1; i <= n; ++ i)
+    diff[i] = a[i] - a[i - 1];
+```
+
+将区间 \([l, r]\) 都加上 x：
+
+```c++
+diff[l] += x;
+diff[r + 1] -= x;
+```
