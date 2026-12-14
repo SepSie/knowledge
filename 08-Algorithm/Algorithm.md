@@ -1467,7 +1467,7 @@ class map;
 
 - Key：表示存储在 map 中的键（key）的类型
 - T：表示存储在 map 中的值（value）的类型
-- Compare：表示用于比较键的函数对象的类型，默认为 less，使用键类型的默认比较函数
+- Compare：表示用于比较键的函数对象的类型，**默认为 less**，使用键类型的默认比较函数
 - Allocator：表示用于分配内存的分配器类型，默认为 allocator
 
 | 函数        | 功能                                 | 时间复杂度 |
@@ -4400,3 +4400,158 @@ int main()
     return 0;
 }
 ```
+
+
+
+
+
+
+
+# 枚举
+
+## 枚举算法介绍
+
+枚举算法是一种基本的算法思想，它通过**穷举所有可能的情况**来解决问题
+
+它的基本思想是将问题的解空间中的每个可能的解都枚举出来，并进行验证和比较，找到满足问题条件的最优解或者所有解
+
+枚举算法**适用于问题规模较小、解空间可穷举的情况**。
+
+它的优点是简单直观，不需要复杂的数学推导，易于实现
+
+但是，由于需要穷举所有可能的情况，对于问题规模较大的情况，枚举算法的时间复杂度可能会非常高，效率较低
+
+
+
+## 解空间的类型
+
+解空间可以是一个范围内的所有数字（或二元组、字符串等数据），或者满足某个条件的所有数字
+
+当然也可以是解空间树，一般可分为子集树和排列树，针对解空间树，需要使用回溯法进行枚举（在后面讲到搜索的时候会讲到）
+
+我们目前仅使用循环去暴力枚举解空间，具体的解空间类型需要根据题目来理解构造
+
+
+
+## 循环枚举解空间 
+
+1. 首先确定解空间的维度，即问题中需要枚举的变量个数。 例如当题目要求的是满足条件的数字时，我们可以循环枚举某个范围内的数字。 如果要求的是满足条件的二元组，我们可以用双重循环分别枚举第一个和第二个变量，从而构造出一个二元组
+
+2. 对于每个变量，确定其可能的取值范围。这些范围可以根据问题的性质和约束条件来确定。 这一步往往是时间复杂度优化的关键
+
+3. 在循环体内，针对每个可能解进行处理。可以进行问题的验证、计算、输出等操作
+
+
+
+## lanqiaoOJ 3227 找到最多的数
+
+<img src="D:\Skills\knowledge\assets\image-20261213111244147.png" alt="image-20261213111244147" style="zoom:67%;" />
+
+
+
+### 思路
+
+遍历，用 `map` 存，然后遍历 `map` 输出符合的答案
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+map<int, int> mp;
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  int n, m; cin >> n >> m;
+  for (int i = 1; i <= n * m; i++) {
+    int x; cin >> x;
+    if (mp.count(x)) mp[x]++;
+    else mp[x] = 1;
+  }
+
+  for (auto &[k, v] : mp) {
+    if (v > (n * m) / 2) {
+      cout << k;
+    }
+  }
+
+  return 0;
+}
+```
+
+
+
+### 注意点
+
+1. 遍历输入可以直接从 1 到 n * m，不用套两层循环，代码更加简洁
+2. 判断一个 map 中是否存在某个值，一般用 `count()` 而不是 `find()` ，后者返回迭代器
+3. 题目说了，只有一个数字出现超过了一半，所以不用排序找最大的值
+4. 遍历 `map` 的形式 `for (const auto &[k, v])` 
+
+
+
+
+
+## lanqiaoOJ 551 灌溉
+
+<img src="D:\Skills\knowledge\assets\image-20261213150258145.png" alt="image-20261213150258145" style="zoom:50%;" /><img src="D:\Skills\knowledge\assets\image-20261213150328715.png" alt="image-20261213150258145" style="zoom:50%;" />
+
+
+
+### 思路
+
+用 `vector<pair<int, int>>` 存已经被灌溉号的方格坐标，每分钟遍历此 `vector` 中的坐标对二维数组中的上下左右进行更新
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 150;
+int a[N][N];
+vector<pair<int, int>> v;
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  int n, m; cin >> n >> m;
+  for (int i = 0; i <= n + 1; i++) {
+    for (int j = 0; j <= m + 1; j++) {
+      a[i][j] = 0;
+    }
+  }
+  // 输入水管位置
+  int t; cin >> t;
+  for (int i = 1; i <= t; i++) {
+    int x, y; cin >> x >> y;
+    a[x][y] = 1;
+    v.push_back(make_pair(x, y));
+  }
+
+  // 开始扩展
+  int k; cin >> k;
+  while (k--) {
+    for (auto &p : v) {
+      int i = p.first, j = p.second;
+      a[i - 1][j] = a[i + 1][j] = a[i][j - 1] = a[i][j + 1] = 1;
+    }    
+  }
+
+  // 数被灌溉的格子数
+  int cnt = 0;
+  for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= m; j++) {
+      if (a[i][j] == 1) cnt++;
+    }
+  }
+  cout << cnt;
+
+  return 0;
+}
+```
+
