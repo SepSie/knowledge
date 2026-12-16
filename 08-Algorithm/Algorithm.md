@@ -4555,3 +4555,270 @@ int main() {
 }
 ```
 
+
+
+
+
+## lanqiaoOJ 498 回文日期
+
+<img src="D:\Skills\knowledge\assets\image-20261215102416375.png" alt="image-20261215102416375" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261215102441047.png" alt="image-20261215102416375" style="zoom:57%;" />
+
+
+
+### 思路
+
+编写以下函数：
+
+1. 数字转字符串
+2. 字符串转数字
+3. 是否是闰年
+4. 日期是否合法
+5. 是否回文
+6. 是否是ABABBABA型回文
+
+从题目给的日期遍历到9999年12月31日，符合就输出
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+// 字符串转数字
+int s2i(string s) {
+  int x = 0;
+  for (auto &i : s) {
+    x = x * 10 + (i - '0');
+  }
+  return x;
+}
+
+// 数字转字符串
+string i2s(int x, int w) {
+  string res;
+  while (x) {
+    res += (x % 10) + '0';
+    x /= 10;
+  }
+  while (res.length() < w) {
+    res += '0';
+  }
+  reverse(res.begin(), res.end());
+  return res;
+}
+
+// 判断是否是闰年
+bool isLeapYear(int y) {
+  return (y % 4 == 0 && y % 100 != 0) || (y % 400 == 0);
+}
+
+// 判断日期是否合法，因为day是直接从1到31遍历的
+bool dayIsOk(int year, int month, int day) {
+  int days[13] = { 0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+  if (isLeapYear(year)) days[2] = 29;
+  return day <= days[month];
+}
+
+// 判断回文1
+bool isPa(string s) {
+  for (int i = 0; i < s.length(); i++) {
+    if (s[i] != s[s.length() - 1 - i]) return false;
+  }
+  return true;
+}
+
+// 判断回文2
+bool isPa2(string s) {
+  if (!isPa(s)) return false;
+  return s[0] == s[2] && s[1] == s[3];
+}
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+
+  string s; cin >> s;
+
+  bool ans1 = false, ans2 = false;
+
+  int year = s2i(s.substr(0, 4)), month = s2i(s.substr(4, 2)), day = s2i(s.substr(6, 2));
+  for (int i = year; i <= 9999; i++) {
+    for (int j = 1; j <= 12; j++) {
+      if (i == year && j < month) continue;
+      for (int k = 1; k <= 31; k++) {
+        if (i == year && j == month && k <= day) continue;
+        // 日期不合法
+        if (!dayIsOk(i, j, k)) continue;
+
+        string date;
+        date = i2s(i, 4) + i2s(j, 2) + i2s(k, 2);
+        if (!ans1 && isPa(date)) {
+          cout << date;
+          ans1 = true;
+          cout << endl;
+        }
+        if (!ans2 && isPa2(date)) {
+          cout << date;
+          ans2 = true;
+        }
+
+      }
+    }
+  }
+  
+}
+```
+
+
+
+### 注意点
+
+1. 函数数字转字符串 `i2s` 要多一个位数 `w` 的参数用于前面补0
+2. `if (i == year && j < month) continue;` 和 `if (i == year && j == month && k <= day) continue;` 保证循环的日期在输入日期之后
+3. 由于每个月或是闰年的天数不同，要用 `dayIsOk` 判断是否闰年并判断日期是否在这个月合法
+
+
+
+
+
+
+
+# 前缀和
+
+## 前缀和原理和特点
+
+prefix 表示前缀和，前缀和由一个用户输入的数组生成
+
+对于一个数组 a []（下标从 1 开始），我们定义一个前缀和数组 prefix []，满足：
+$$
+prefix[i]=\sum_{j=1}^{i}a[j]
+$$
+ prefix 有一个重要的特性，可以用于快速生成 prefix：
+$$
+prefix[i]=\sum_{j=1}^{i-1}a[j]+a[i]=prefix[i-1]+a[i]
+$$
+
+
+## 实现前缀和
+
+利用前面讲过的特性： prefix [i] = prefix [i - 1] + a [i] 
+
+我们的数组下标均从 1 开始，a [0] = 0，从前往后循环计算即可
+
+ for (int i = 1;i <= n; ++ i) prefix [i] = prefix [i - 1] + a [i];
+
+求区间和： sum (L, R) = prefix [R] − prefix [L − 1]
+
+
+
+## lanqiaoOJ 3382 区间次方和
+
+<img src="D:\Skills\knowledge\assets\image-20261215112043138.png" alt="image-20261215112043138" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261215112341379.png" alt="image-20261215112043138" style="zoom:60%;" />
+
+
+
+### 思路
+
+由于 k 比较小，所以我们可以处理出五个数组分别表示不同的次方，例如 a3 [] 中的元素都是数组 a 中元素的 3 次方
+
+再对五个数组预处理出前缀和，对于每次询问利用前缀和的性质可 O (1) 解决
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+const ll p = 1e9 + 7;
+const int N = 1e5 + 5;
+ll a[6][N], prefix[6][N];
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  int n, m; cin >> n >> m;
+  for (int j = 1; j <= n; j++) cin >> a[1][j];
+
+  for (int i = 2; i <= 5; i++) {
+    for (int j = 1; j <= n; j++) {
+      a[i][j] = a[i - 1][j] * a[1][j] % p;
+    }
+  }
+
+  // 对每行数组进行前缀和
+  for (int i = 1; i <= 5; i++) {
+    for (int j = 1; j <= n; j++) {
+      prefix[i][j] = (prefix[i][j - 1] + a[i][j]) % p;
+    }
+  }
+
+  // 取区间和
+  while (m--) {
+    int l, r, k; cin >> l >> r >> k;
+    cout << (prefix[k][r] - prefix[k][l - 1] + p) % p << endl;
+  }
+}
+```
+
+
+
+### 注意点
+
+1. prefix 数组可能会溢出，用 long long
+2. `(prefix[k][r] - prefix[k][l - 1] + p) % p` 这里 + p 是因为后面 `prefix[k][l - 1]` 可能因为对p取模而比前面的 `prefix[k][r]` 导致产生负数
+
+
+
+
+
+## lanqiaoOJ 3419 小郑的蓝桥平衡串
+
+<img src="D:\Skills\knowledge\assets\image-20261215160835458.png" alt="image-20261215112043138" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261215160854996.png" alt="image-20261215112043138" style="zoom:60%;" />
+
+
+
+### 思路
+
+L当做-1，Q当作1，做前缀和，O(n^2)遍历区间，区间和为零且比之前记录的区间长度大就更新
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 1005;
+int a[N], prefix[N];
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  string s; cin >> s;
+  for (int i = 0; i < s.length(); i++) {
+    a[i + 1] = s[i] == 'L' ? -1 : 1;
+  }
+
+  // 求前缀和
+  prefix[0] = a[0];
+  for (int i = 1; i <= s.length(); i++) {
+    prefix[i] = prefix[i - 1] + a[i];
+  }
+
+  // 暴力遍历
+  int mx = 0;
+  for (int i = 1; i <= s.length(); i++) {
+    for (int j = i; j <= s.length(); j++) {
+      if (prefix[j] - prefix[i - 1] == 0) {
+        mx = max(mx, j - i + 1);
+      }
+    }
+  }
+
+  cout << mx;
+}
+```
+
