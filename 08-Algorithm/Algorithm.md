@@ -4822,3 +4822,295 @@ int main() {
 }
 ```
 
+
+
+
+
+
+
+# 双指针
+
+## 双指针简介 
+
+双指针算法是一种常用的算法技巧，它通常用于在**数组或字符串中进行快速查找、匹配、排序或移动操作**
+
+双指针并非真的用指针实现，一般**用两个变量来表示下标**（在后面都用指针来表示）
+
+双指针算法使用两个指针在数据结构上进行迭代，并根据问题的要求移动这些指针
+
+双指针往往也和单调性、排序联系在一起，在数组的区间问题上，暴力法的时间复杂度往往是 O (n^2) 的，但双指针利用 “单调性” 可以优化到 O (n)。 常见的双指针模型有： 1）对撞指针 2）快慢指针
+
+
+
+## 对撞指针
+
+### 简介
+
+指的是两个指针 left、right（简写为 l, r）分别指向序列第一个元素和最后一个元素。 然后 l 指针不断递增，r 不断递减，直到两个指针的值相撞或错开（即 l>=r），或者满足其他要求的特殊条件为止
+
+对撞指针一般用来解决有序数组或者字符串问题（常见于区间问题）： 查找有序数组中满足某些约束条件的一组元素问题：比如二分查找、数字之和等问题。 字符串反转问题：反转字符串、回文数、颠倒二进制等问题
+
+### 求解步骤
+
+1. 使用两个指针 left，right。left 指向序列第一个元素，即：left = 1，right 指向序列最后一个元素，即：right = n
+2. 在循环体中将左右指针相向移动，当满足一定条件时，将左指针右移，left ++。当满足另外一定条件时，将右指针左移，right --
+3. 直到两指针相撞（即 left == right），或者满足其他要求的特殊条件时，跳出循环体
+
+<img src="D:\Skills\knowledge\assets\image-20261217113327074.png" alt="image-20261217113327074" style="zoom: 50%;" />
+
+
+
+## 快慢指针
+
+### 简介
+
+快慢指针一般比对撞指针更难想，也更难写。 指的是两个指针从同一侧开始遍历序列，且移动的步长一个快一个慢。 移动快的指针被称为快指针，移动慢的指针被称为慢指针。 为了方便理解，我们称快指针为 r，慢指针为 l，这样慢指针和快指针构成区间 [l, r]。 两个指针以不同速度、不同策略移动，直到快指针移动到数组尾端，或者两指针相交，或者满足其他特殊条件时为止。
+
+### 求解步骤 
+
+1. 使用两个指针 l、r；l 一般指向序列第一个元素，即：l = 1，r 一般指向序列第零个元素，即：r = 0。即初始时区间 [l, r] = [1, 0] 表示为空区间
+1. 在循环体中将左右指针向右移动。当满足一定条件时，将慢指针右移，即 l ++。当满足另外一定条件时（也可能不需要满足条件），将快指针右移，即 r ++，保持 [l, r] 为合法区间
+1. 到指针移动到数组尾端（即 l == n 且 r == n），或者两指针相交，或者满足其他特殊条件时跳出循环体
+
+<img src="D:\Skills\knowledge\assets\image-20261217113413606.png" alt="image-20261215112043138" style="zoom:45%;" /><img src="D:\Skills\knowledge\assets\image-20261217113429943.png" alt="image-20261215112043138" style="zoom:45%;" />
+
+
+
+## lanqiaoOJ 1372 美丽的区间
+
+<img src="D:\Skills\knowledge\assets\image-20261217115242849.png" alt="image-20261215112043138" style="zoom:65%;" /><img src="D:\Skills\knowledge\assets\image-20261217115336227.png" alt="image-20261215112043138" style="zoom:55%;" />
+
+
+
+### 思路
+
+1. **识别信号**：求"最短/最长满足某条件的连续子区间"、序列非负（这题 `a[i] ≥ 1`，窗口和单调，才能用双指针）。**若元素有负，窗口和不再单调，双指针失效**，得用前缀和 + 二分或 map。
+2. **三要素**：
+   - `i`（左端）、`j`（右端）**都只增不减**，保证 `O(n)`；
+   - `sum` 与窗口同步：`j` 扩就 `+= a[j]`，`i` 右移就 `-= a[i]`；
+   - 找"最短"时，**每轮 `i` 固定，`j` 扩到刚好够**，记录长度，再移 `i`。
+3. **模板**：
+
+```c++
+int i = 1, j = 0, sum = 0, ans = n + 1;
+for (; i <= n; i++) {
+    while (j + 1 <= n && sum < S) sum += a[++j];  // 扩右
+    if (sum >= S) ans = min(ans, j - i + 1);     // 记录
+    sum -= a[i];                                  // 缩左
+}
+```
+
+
+
+### 版本一：前缀和 + 双指针
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+const int N = 1e5 + 7;
+ll a[N], prefix[N];
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  int n; cin >> n;
+  ll S; cin >> S;
+
+  for (int i = 1; i <= n; i++) cin >> a[i];
+
+  // 前缀和
+  for (int i = 1; i <= n; i++) prefix[i] = prefix[i - 1] + a[i];
+
+  // 双指针
+  int left = 1, right = 1, len = 0;
+  while (right <= n && left <= right) {
+    if (prefix[right] - prefix[left - 1] < S) right++;
+    else {
+      int cur = right - left + 1;
+      len = len == 0 ? cur : min(len, cur);
+      left++;
+    }
+  }
+
+  cout << len;
+  return 0;
+}
+```
+
+
+
+### 版本二：滑动窗口 + 实时维护 `sum`
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+const int N = 1e5 + 9;
+int a[N];
+
+int main() {
+    ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+    int n, S;
+    cin >> n >> S;
+    for (int i = 1; i <= n; ++i) cin >> a[i];
+
+    int ans = n + 1;
+
+    for (int i = 1, j = 0, sum = 0; i <= n; ++i) {
+        // 右端点 j 扩张到：窗口和 >= S，或 j 到 n
+        while (i > j || (j + 1 <= n && sum < S))
+            sum += a[++j];
+
+        if (sum >= S) ans = min(ans, j - i + 1);
+
+        sum -= a[i];   // 左端点右移，同步从 sum 里减
+    }
+
+    cout << (ans > n ? 0 : ans) << '\n';
+    return 0;
+}
+```
+
+
+
+
+
+## lanqiaoOJ 1621 挑选字串
+
+<img src="D:\Skills\knowledge\assets\image-20261217173830922.png" alt="image-20261215112043138" style="zoom:58%;" /><img src="D:\Skills\knowledge\assets\image-20261217173928926.png" alt="image-20261215112043138" style="zoom:60%;" />
+
+
+
+### 关键观察：对固定左端 `l`，满足条件的右端 `r` 是"后缀"
+
+若 `[l, r]` 内 `≥ m` 的个数 `cnt ≥ k`，那么 `[l, r+1], [l, r+2], ..., [l, n]` **都满足**（窗口更大，计数只增不减）。
+
+所以对每个 `l`，只需找**最小的 `r`** 使 `cnt ≥ k`，则右端点取 `r..n` 共 `n - r + 1` 个都合法，累加到答案。
+
+### 双指针结构
+
+- `l`：左端，`for` 从 `1` 扫到 `n`；
+- `r`：右端，**只增不减**，`while` 往右扩；
+- `cnt`：当前窗口 `[l, r]` 内 `≥ m` 的个数。
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 2010;
+int a[N];
+
+int main() {
+  ios::sync_with_stdio(0), cout.tie(0), cin.tie(0);
+  int n, m, k;
+  cin >> n >> m >> k;
+
+  for (int i = 1; i <= n; i++) cin >> a[i];
+
+  int ans = 0, cnt = 0, r = 0;
+  for (int l = 1; l <= n; l++) {
+    // 扩右
+    while (r < n && cnt < k) {
+      r++;
+      if (a[r] >= m) cnt++;
+    }
+    // 记录
+    if (cnt == k) ans += n - r + 1;
+    // 缩左
+    if (l <= r && a[l] >= m) cnt--;
+  }
+
+  cout << ans;
+}
+```
+
+
+
+### 易错点清单
+
+1. **扩右用 `while` 不是 `if`**：`cnt < k` 时要**一直扩到够**，`if` 只扩一格会漏。
+2. **`r < n` 不是 `r <= n`**：先 `r++` 再访问 `a[r]`，`r == n` 时再 `r++` 会越界访问 `a[n+1]`。
+3. **缩左要判 `l <= r`**：`a[l]` 必须在窗口内才 `cnt--`，窗口为空（`l > r`）时减了会错。
+4. **累加的是 `n - r + 1`**：是"右端点从 `r` 到 `n` 的个数"，不是 `r - l + 1`（那是区间长度）。
+5. **1-based 下标**：`a[1..n]`，`r` 初值 `0`，`l` 从 `1` 开始。
+
+
+
+
+
+
+
+# 贪心
+
+## 贪心算法介绍
+
+贪心的**基本原理**：每一步都选择局部最优解，而尽量不考虑对后续的影响，最终达到全局最优解
+
+贪心的**局限性**：贪心算法不能保证获得全局最优解，但在某些问题上具有高效性
+
+贪心的**特征**：贪心选择性质、最优子结构性质（根据我的观察，很多贪心的题目会出现 “**不同的操作产生的贡献相同**” 的特征，在此特征下我们每次选择代价最小的）
+
+贪心的类型多且杂，难以划分，需要不断练习和积累
+
+
+
+## 贪心算法实现步骤
+
+1. 确定问题的最优子结构（贪心往往和排序、优先队列等一起出现）
+2. 构建贪心选择的策略，可能通过 “分类讨论”、“最小代价”、“最大价值” 等方式来思考贪心策略。简单验证贪心的正确性，采用句式一般是：这样做一定不会使得结果变差、不存在比当前方案更好的方案等等
+3. 通过贪心选择逐步求解问题，直到得到最终解
+
+
+
+## lanqiaoOJ 545 谈判
+
+<img src="D:\Skills\knowledge\assets\image-20261217180456943.png" alt="image-20261217180456943" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261217205121875.png" alt="image-20261217180456943" style="zoom:60%;" />
+
+
+
+### 思路
+
+总操作数一定情况下的最小代价模型
+
+我们知道这里一共需要进行的操作次数一定是 n−1 次，那么贪心地想，如果**每次选择代价最小的两个部落合并**，不仅可以使得当前代价最小，还可以使得后续合并的代价也尽可能小
+
+部落大小通过优先队列来维护
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+priority_queue<int, vector<int>, greater<int>> pq;
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  int n; cin >> n;
+  for (int i = 1; i <= n; i++) {
+    int x; cin >> x;
+    pq.push(x);
+  }
+
+  // 合并n-1次
+  int ans = 0;
+  for (int i = 1; i <= n - 1; i++) {
+    int first = pq.top();
+    pq.pop();
+    int second = pq.top();
+    pq.pop();
+    int cost = first + second;
+    ans += cost;
+    pq.push(cost);
+  }
+
+  cout << ans;
+}
+```
+
