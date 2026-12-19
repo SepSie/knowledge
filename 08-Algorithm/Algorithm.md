@@ -5114,3 +5114,155 @@ int main() {
 }
 ```
 
+
+
+
+
+## lanqiaoOJ 532 纪念品分组
+
+<img src="D:\Skills\knowledge\assets\image-20261218193554816.png" alt="image-20261218193554816" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261218193620368.png" alt="image-20261218193554816" style="zoom:60%;" />
+
+
+
+### 思路
+
+最少数目的贪心模型
+
+为了使得组数最小，我们应该使得每一组内尽可能装两件礼物（最多只能装两件），尽量占满一组的容量
+
+所以贪心策略是，**每一个贵的礼物，带一个便宜的**，因为带也是一组，不带也是一组，肯定选择带，且最贵的和最便宜的最容易占满一组
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 3e4 + 7;
+int a[N];
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  int w, n; cin >> w >> n;
+
+  for (int i = 1; i <= n; i++) cin >> a[i];
+
+  sort(a + 1, a + n + 1);
+
+  int l = 1, r = n;
+  int ans = 0;
+  while (l < r) {
+    if (a[l] + a[r] <= w) l++;
+    r--;
+    ans++;
+  }
+
+  if (l == r) ans++;
+
+  cout << ans;
+}
+```
+
+
+
+
+
+## lanqiaoOJ 2928 分糖果
+
+<img src="D:\Skills\knowledge\assets\image-20261218212149265.png" alt="image-20261218212149265" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261218212220470.png" alt="image-20261218212149265" style="zoom:60%;" />
+
+
+
+### 思路
+
+找规律的贪心，考验思维，将字符串分类讨论，设计贪心策略
+
+先给字符串排序，然后我们可以分为三类讨论： 
+
+1) 字符串全相等（假设全 a），那就是尽量使得每个人分到的字符串的最大长度尽可能小就行
+2) s [x] == s [1]，说明第 x 个是最小的字符，带着后面所有的字符一起输出
+3) s [x] != s [1]，后面一坨字符可以直接丢到 s [1] 后面，分给第一个同学
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 1e6 + 7;
+char s[N];
+
+int main() {
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  int n, x; cin >> n >> x;
+  cin >> s + 1;
+
+  sort(s + 1, s + n + 1);
+  
+  if (s[1] == s[n]) {
+    // 全部相等的字符串，尽量均分
+    for (int i = 1; i <= n / x + (n % x == 0 ? 0 : 1); i++) cout << s[i];
+  }
+  else if (s[1] == s[x]) {
+    // 够一人一个最小字符
+    for (int i = x; i <= n; i++) cout << s[i];
+  }
+  else {
+    // 最后一个不是最小字符，把后面的一堆扔到s[1]后面
+    cout << s[x];
+  }
+  
+}
+```
+
+
+
+### + 剩余全同均分（更优，但测评不过）
+
+> 当x=4, 字符串为aaaabbbb时，这一版答案为ab但上一版为abbbb
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 1e6 + 7;
+char s[N];
+
+int main() {
+    ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+    int n, x;
+    cin >> n >> x;
+    cin >> s + 1;
+
+    sort(s + 1, s + n + 1);
+
+    string ans;
+    if (s[x] != s[1]) {
+        // 分支 3：最小字符不够 → s[x]
+        ans += s[x];
+    } else {
+        // 最小字符够 x 人
+        ans += s[1];
+        if (n == x) {
+            cout << ans;
+            return 0;
+        }
+        if (s[n] == s[x + 1]) {
+            // 剩余全同 → 均分（更优）
+            int num = n - x;
+            int cnt = (num + x - 1) / x;      // ceil((n-x)/x)
+            ans += s[n] * cnt;
+        } else {
+            // 剩余不全同 → 全给一人
+            for (int i = x + 1; i <= n; i++) ans += s[i];
+        }
+    }
+    cout << ans;
+    return 0;
+}
+```
+
