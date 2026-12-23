@@ -635,3 +635,264 @@ int main()
 ### 注意点
 
 1. `int d1 = j - dep + N;` 这里 + N 是为了避免出现负数的情况
+
+
+
+
+
+## lanqiaoOJ 182 小朋友崇拜链
+
+<img src="D:\Skills\knowledge\assets\image-20261223205549409.png" alt="image-20261223205549409" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261223205615617.png" alt="image-20261223205549409" style="zoom:60%;" />
+
+
+
+### 在「基环树森林」里找最大环
+
+### 一、图的模型
+
+每个小朋友 `i` 崇拜 `a[i]`，画一条边 `i → a[i]`（**每个点出度恰好 1**）。
+
+- 入度可多可少（多人崇拜同一人）；
+- 每个点出度为 1 的图，叫**基环树森林**：每棵连通分量里有且仅有一个**环**，环上挂着一些树。
+
+**题目要的"圈"**：`i1 → i2 → ... → ik → i1`，即**图中的环**。求**最大环的长度**。
+
+样例 `a = [3,4,2,5,3,8,4,6,9]`（1-based：`a[1]=3, a[2]=4, a[3]=2, a[4]=5, a[5]=3, a[6]=8, a[7]=4, a[8]=6, a[9]=9`）。
+
+- `2→4→5→3→2`：长度 4 的环 ✔（题目说的最大圈 `[2,4,5,3]`）
+- `6→8→6`：长度 2 的环
+- `9→9`：长度 1（自环）
+- `1→3`（汇入 4 环），`7→4`（汇入 4 环）
+
+**最大环长 = 4** ✔
+
+---
+
+### 二、算法：DFS 找环，`dfn` 记录访问时间
+
+![image-20261223210435514](D:\Skills\knowledge\assets\image-20261223210435514.png)
+
+`dfn[x]` = 节点 `x` 第一次被访问的**时间戳**（`idx` 自增）。
+
+**核心**：从某点出发沿 `a[x]` 一直走，每个点出度 1，所以路径**要么走到已访问的点（撞上环/已处理部分），要么无路可走**。
+
+- 如果走到了**本次 DFS 内部的点**（`dfn[a[x]] >= mindfn`），说明**撞上了一个环**，环长 = `dfn[x] - dfn[a[x]] + 1`（从 `a[x]` 到 `x` 的距离 + 1）。
+- 如果走到了**之前某次 DFS 的旧点**（`dfn[a[x]] < mindfn`），说明不是新环，`return 0`。
+
+---
+
+### 三、完整代码&逐行拆解
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 1e5 + 7;
+int a[N], dfn[N], n, idx, mindfn;
+
+int dfs(int x) {
+  dfn[x] = ++idx;  // 打上标记
+
+  // x所崇拜的a[x]是否被打上标记
+  if (dfn[a[x]]) {
+    // 打上了，看是新的环还是旧的环
+    if (dfn[a[x]] >= mindfn) {
+      // 新的环
+      return dfn[x] - dfn[a[x]] + 1;
+    }
+    // 旧的环
+    return 0;
+  }
+
+  // 没打上，继续沿崇拜链打标记
+  return dfs(a[x]);
+}
+
+int main()
+{
+  ios::sync_with_stdio(0), cin.tie(0), cout.tie(0);
+  cin >> n;
+  for (int i = 1; i <= n; i++) cin >> a[i];
+
+  int ans = 0;
+  for (int i = 1; i <= n; i++) {
+    // 从没打上标记的开始
+    if (!dfn[i]) {
+      // 更新最小时间戳，避免走到之前的环里面去
+      mindfn = idx + 1;
+      ans = max(ans, dfs(i));
+    }
+  }
+  cout << ans;
+  return 0;
+}
+```
+
+拆解：
+
+```cpp
+int dfn[N], idx, mindfn;
+
+int dfs(int x) {
+    dfn[x] = ++idx;                    // 给 x 打时间戳（本次 DFS 内）
+    if (dfn[a[x]]) {                   // a[x] 已被访问过
+        if (dfn[a[x]] >= mindfn)       // 是"本次 DFS"访问的 → 在同一个环/路径上
+            return dfn[x] - dfn[a[x]] + 1;   // 环长 = 时间戳差 + 1
+        return 0;                      // 是旧 DFS 的点 → 不构成新环
+    }
+    return dfs(a[x]);                  // 继续沿崇拜链走
+}
+```
+
+### `mindfn` 是什么？
+
+`mindfn = idx + 1`，在每次**开始新 DFS** 前设置。它标记"**本次 DFS 的时间戳下界**"：
+
+- `dfn[a[x]] >= mindfn`：`a[x]` 是**本次 DFS 期间**访问的（时间戳 ≥ 本次起点），说明在当前路径上 → **成环**；
+- `dfn[a[x]] < mindfn`：`a[x]` 是**更早的 DFS** 访问的（时间戳 < 本次起点），说明**不是新环**，而是走进了别人处理过的区域 → 返回 0。
+
+**这就是区分"新环"和"撞旧点"的关键。**
+
+---
+
+### 四、样例走一遍（简化）
+
+`a[1..9] = [3,4,2,5,3,8,4,6,9]`。
+
+**`i=1`**：`dfn[1]=0`，进入 DFS。`mindfn = 1`。
+
+- `dfs(1)`：`dfn[1]=1`；`a[1]=3`，`dfn[3]=0` → `dfs(3)`；
+- `dfs(3)`：`dfn[3]=2`；`a[3]=2`，`dfn[2]=0` → `dfs(2)`；
+- `dfs(2)`：`dfn[2]=3`；`a[2]=4`，`dfn[4]=0` → `dfs(4)`；
+- `dfs(4)`：`dfn[4]=4`；`a[4]=5`，`dfn[5]=0` → `dfs(5)`；
+- `dfs(5)`：`dfn[5]=5`；`a[5]=3`，`dfn[3]=2` **已访问**；`dfn[3]=2 >= mindfn=1` ✔ → **环长 = dfn[5]-dfn[3]+1 = 5-2+1 = 4** ✔
+
+**`i=6`**：`dfn[6]=0`，`mindfn=6`（idx 已是 5，+1=6）。
+
+- `dfs(6)`：`dfn[6]=6`；`a[6]=8`，`dfn[8]=0` → `dfs(8)`；
+- `dfs(8)`：`dfn[8]=7`；`a[8]=6`，`dfn[6]=6` 已访问；`6 >= mindfn=6` ✔ → **环长 = dfn[8]-dfn[6]+1 = 7-6+1 = 2** ✔
+
+**`i=9`**：`mindfn=8`。`dfs(9)`：`dfn[9]=8`；`a[9]=9`，`dfn[9]=8` 已访问；`8 >= mindfn=8` ✔ → **环长 = 8-8+1 = 1** ✔
+
+**`i=7`**：`dfn[7]=0`，`mindfn=9`。`dfs(7)`：`dfn[7]=9`；`a[7]=4`，`dfn[4]=4` 已访问；`4 >= mindfn=9`? **不满足** → `return 0`（走进旧 DFS 区域，不是新环）✔
+
+`ans = max(4, 2, 1, 0) = 4` ✔
+
+---
+
+### 五、为什么 `dfn[a[x]] >= mindfn` 就一定是"本次 DFS 的环"？
+
+因为 `mindfn` 是本次 DFS 开始时的时间戳下界，本次 DFS 内所有新打的戳都 `≥ mindfn`。而 `a[x]` 若 `≥ mindfn`，说明它**是本次 DFS 访问的**，即当前路径上（或当前 DFS 已走过的点）。
+
+由于每个点出度 1，沿链走**只会是一条简单路径直到撞上已访问点**。撞上的点若在**当前路径**上，就成环，环长 = 时间戳差 + 1。
+
+> 严格说：`dfn[a[x]] >= mindfn` 保证 `a[x]` 在本次 DFS 的访问范围内，而本次 DFS 沿一条链走（无分支），所以 `a[x]` 必在当前链上 → 成环。✔
+
+---
+
+### 六、注意点
+
+1. **`n < 10^5`，递归深度可能到 `10^5`** → **可能栈溢出**！老师用递归 `dfs`，最坏链长 `10^5`，C++ 默认栈可能不够。**稳妥写法是改迭代**（用栈模拟），或开大栈。这是老师代码的隐患（数据不强可能没卡）。
+2. **`idx` 全局自增**，跨 DFS 不复位，`mindfn = idx + 1` 保证本次 DFS 的戳都 `≥ mindfn`。
+3. **`ans` 取所有 DFS 返回的最大值**，`dfs` 返回 0 表示"没找到新环"，不影响 max。
+4. **自环 `a[i]=i`**：`dfn[i]` 打戳后 `a[i]=i` 已访问，`dfn[i] >= mindfn` ✔，环长 `dfn[i]-dfn[i]+1 = 1` ✔。
+5. **每个点只访问一次**（`dfn[i]` 非 0 就跳过），总 `O(n)`。
+
+---
+
+### 七、一句话
+
+> 每个点出度 1 → 图是基环树森林，题目要**最大环**。`dfs` 沿 `a[x]` 走并打时间戳 `dfn`；撞到**本次 DFS 内**的点（`dfn[a[x]] >= mindfn`）即成环，环长 = `dfn[x] - dfn[a[x]] + 1`；撞到**旧 DFS 点**（`< mindfn`）返回 0。`mindfn = idx+1` 用来区分"新环"和"旧点"。总 `O(n)`。**注意递归深度可能 `10^5`，有栈溢出风险，实战建议改迭代。**
+
+
+
+
+
+## lanqiaoOJ 178 全球变暖
+
+<img src="D:\Skills\knowledge\assets\image-20261223221015804.png" alt="image-20261223221015804" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261223221103177.png" alt="image-20261223221015804" style="zoom:60%;" />
+
+
+
+### 思路
+
+先用dfs给不同的岛屿**染上不同的颜色**，然后计算最后**剩下的岛屿的颜色有多少种**，总岛屿数（即颜色数）减去剩余颜色数，就是淹没的岛屿的个数
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 1e3 + 7;
+char mp[N][N];
+int n, scc, col[N][N];
+bool vis[N * N];  // 判断某种颜色是否还存在
+
+int dx[] = {0, 0, 1, -1};
+int dy[] = {1, -1, 0, 0};
+
+// 给一个连通的岛屿刷色
+void dfs(int x, int y) {
+  
+  col[x][y] = scc;
+  // 上下左右偏移
+  for (int i = 0; i < 4; i++) {
+    int nx = x + dx[i], ny = y + dy[i];
+    if (col[nx][ny] || mp[nx][ny] == '.') continue;
+
+    dfs(nx, ny);
+  }
+}
+
+int main()
+{
+  cin >> n;
+  for (int i = 1; i <= n; i++) cin >> mp[i] + 1;
+
+  // 用dfs给每个岛屿添加颜色
+  for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= n; j++) {
+      if (col[i][j] || mp[i][j] == '.') continue;
+
+      scc++;
+      dfs(i, j);
+    }
+  }
+
+  // 淹没岛屿并计算剩余的岛屿个数
+  int ans = 0;
+  for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= n; j++) {
+      if (mp[i][j] == '.') continue;
+
+      bool tag = true;
+      // 上下左右偏移
+      for (int k = 0; k < 4; k++) {
+        int nx = i + dx[k];
+        int ny = j + dy[k];
+        if (mp[nx][ny] == '.') tag = false;
+      }
+
+      if (tag) {
+        // 标记颜色为col[i][j]的岛屿存在
+        if (!vis[col[i][j]]) ans++;
+        vis[col[i][j]] = true;
+      }
+    }
+  }
+
+  cout << scc - ans << '\n';
+  return 0;
+}
+```
+
+
+
+### 注意点
+
+1. dfs里面 `if (col[nx][ny] || mp[nx][ny] == '.') continue;` 中 `col[nx][ny]` 是为了避免在染过色了的陆地块之间反复横跳，陷入死循环
+2. 使用dx和dy数组可以很方便地对上下左右进行遍历，是一个不错的技巧
+3. `int k = 0; k < 4; k++` ，在双重循环里面，注意循环变量不要重复，已经在i，j循环里面就不要再用i，j作为循环变量
