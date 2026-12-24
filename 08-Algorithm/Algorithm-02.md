@@ -896,3 +896,104 @@ int main()
 1. dfs里面 `if (col[nx][ny] || mp[nx][ny] == '.') continue;` 中 `col[nx][ny]` 是为了避免在染过色了的陆地块之间反复横跳，陷入死循环
 2. 使用dx和dy数组可以很方便地对上下左右进行遍历，是一个不错的技巧
 3. `int k = 0; k < 4; k++` ，在双重循环里面，注意循环变量不要重复，已经在i，j循环里面就不要再用i，j作为循环变量
+
+
+
+
+
+
+
+
+
+# 剪枝
+
+## 介绍
+
+所谓剪枝，其实就是将搜索过程当中一些**不必要的部分**直接剔除掉，因为搜索过程构成了一棵树，剔除不必要的部分，就像是在树上将树枝剪掉，故名**剪枝**
+
+剪枝是回溯法的一种重要优化手段，方法往往先写一个暴力搜索，然后找到**某些特殊的数学关系，或者逻辑关系**，通过它们的约束**让搜索树尽可能浅而小**，从而达到降低时间复杂度的目的
+
+一般来说，剪枝的复杂度难以计算
+
+
+
+## lanqiaoOJ 2942 数字王国之军训排队
+
+<img src="D:\Skills\knowledge\assets\image-20261224113342211.png" alt="image-20261224113342211" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261224113407907.png" alt="image-20261224113342211" style="zoom:60%;" />
+
+
+
+### 思路
+
+因为n比较小，所以我们可以**从小到大枚举“最少队伍的数量”**，然后再判断在这个队伍数量的情况下，是否可以成功分组
+
+这个判断合法性的函数就用搜索来实现，具体地来说，**就是确定总队伍数量，然后对于每一个人，枚举他所属的队伍**，用**回溯法**解决
+
+剪枝策略是，当某个人进入队伍时直接检查是否存在倍系，如果存在就直接跳过
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 17;
+int n, a[N];
+vector<int> v[N];  // 每一队的人
+
+// dfs判断cnt个队伍是否可以成功分队
+bool dfs(int cnt, int dep) {
+  // 递归出口
+  if (dep == n + 1) {
+    return true;
+  }
+
+  // 第dep个数尝试放在每一队
+  for (int i = 1; i <= cnt; i++) {
+    // 剪枝：先判断可不可以放进去
+    int tag = true;
+    for (const auto &j : v[i]) {
+      if (a[dep] % j == 0) {
+        tag = false;
+        break;
+      }
+    }
+    if (!tag) continue;
+
+    // 放入该队伍
+    v[i].push_back(a[dep]);
+    // 继续放下一个数
+    if (dfs(cnt, dep + 1)) return true;
+    // 恢复现场
+    v[i].pop_back();
+  }
+
+  return false;
+}
+
+
+int main()
+{
+  cin >> n;
+  for (int i = 1; i <= n; i++) cin >> a[i];
+
+  sort(a + 1, a + n + 1);
+
+  // 从小到大遍历队伍数
+  for (int i = 1; i <= n; i++) {
+    if (dfs(i, 1)) {
+      cout << i << '\n';
+      break;
+    }
+  }
+  return 0;
+}
+```
+
+
+
+### 注意点
+
+这里对 `a[N]` 进行排序，是为了让后面的数比前面的数大，从而剪枝的时候用要加入队伍的数（较大）模上已经加入队伍的数（较小）即可
