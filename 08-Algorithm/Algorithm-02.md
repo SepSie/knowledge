@@ -2604,3 +2604,211 @@ $$
  表示 a [i] 要插入到不同子序列后面的情况
 
 ![image-20261229171547294](D:\Skills\knowledge\assets\image-20261229171547294.png)
+
+
+
+## lanqiaoOJ 2049 蓝桥勇士
+
+<img src="D:\Skills\knowledge\assets\image-20261230115415117.png" alt="image-20261230115415117" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261230115436866.png" alt="image-20261230115415117" style="zoom:60%;" />
+
+
+
+### 思路
+
+模板题，套用LIS算法模型即可，最终输出 `max(dp[1~n])` 即可
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 1005;
+int a[N], dp[N];
+
+int main()
+{
+  int n; cin >> n;
+  for (int i = 1; i <= n; i++) cin >> a[i];
+
+  for (int i = 1; i <= n; i++) {
+    // 初始状态
+    dp[i] = 1;
+
+    for (int j = 0; j < i; j++) {
+      if (a[i] > a[j]) dp[i] = max(dp[i], dp[j] + 1);
+    }
+  }
+
+  cout << *max_element(dp + 1, dp + n + 1) << '\n';
+
+  return 0;
+}
+```
+
+
+
+
+
+## lanqiaoOJ 742 合唱队形
+
+<img src="D:\Skills\knowledge\assets\image-20261230121842772.png" alt="image-20261230121842772" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261230121906795.png" alt="image-20261230121842772" style="zoom:60%;" />
+
+
+
+### 思路
+
+设状态 **dpl[i] 表示 1~i 的最长上升子序列的长度**，**dpr[i] 表示反向的从 n~i 的最长上升子序列的长度**
+
+求出两个 dp 数组后，计算出最大的 dpl[i] + dpr[i] − 1 即可
+
+<img src="D:\Skills\knowledge\assets\image-20261230144328463.png" alt="image-20261230144328463" style="zoom: 67%;" />
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 105;
+int a[N], dpl[N], dpr[N];
+
+int main()
+{
+  int n; cin >> n;
+
+  for (int i = 1; i <= n; i++) cin >> a[i];
+
+  // 左边的最长上升子序列
+  for (int i = 1; i <= n; i++) {
+    dpl[i] = 1;
+    for (int j = 1; j < i; j++) {
+      if (a[i] > a[j]) dpl[i] = max(dpl[i], dpl[j] + 1);
+    }
+  }
+  // 右边的反向最长上升子序列
+  for (int i = n; i >= 1; i--) {
+    dpr[i] = 1;
+    for (int j = n; j > i; j--) {
+      if (a[i] > a[j]) dpr[i] = max(dpr[i], dpr[j] + 1);
+    }
+  }
+  // 遍历顶点
+  int ans = n;
+  for (int i = 1; i <= n; i++) ans = min(ans, n - (dpl[i] + dpr[i] - 1));
+  cout << ans;
+  return 0;
+}
+```
+
+
+
+
+
+
+
+
+
+# 二维dp
+
+## 二维dp
+
+二维dp就是指**dp数组的维度为二维**的dp（当然有时候可能会三维四维，或者存在一些优化使得它降维成一维），广义的来讲就是**有多个维度的dp**，即**用于描述dp状态的变量不止一个**
+
+
+
+## 两类 DP 的初始化
+
+| DP 类型                      | 初始化的含义        | 常见做法                               |
+| :--------------------------- | :------------------ | :------------------------------------- |
+| **最值类**（背包求最大价值） | 边界状态的值        | `dp[0][j] = 0`（不选任何物品价值为 0） |
+| **计数类**（求方案数）       | "空方案"算 1 种方案 | `dp[0][0] = 1`，其余 `dp[0][j] = 0`    |
+
+**关键差异**：计数类 DP 里，"什么都不做"本身是**一种合法方案**，所以方案数记 1，不是 0
+
+
+
+## 二维 DP 都是这样初始化的吗？
+
+**不是所有二维 DP 都这样**，取决于 DP 类型：
+
+| DP 类型             | 初始化                           | 例子                           |
+| :------------------ | :------------------------------- | :----------------------------- |
+| 计数类（方案数）    | `dp[0][0] = 1`                   | 摆花、走格子路径数、硬币组合数 |
+| 最值类（最大/最小） | `dp[0][j] = 0` 或 `INF`          | 背包、最长上升子序列           |
+| 存在性（能否到达）  | `dp[0][0] = true`                | 走迷宫、可达性                 |
+| 棋盘类（路径数）    | `dp[0][0] = 1` 或 `dp[1][1] = 1` | 机器人走格子                   |
+
+**共同规律**：初始化的值 = "空状态"的答案。
+
+- 空状态的价值 → 0（最值类）
+- 空状态的方案数 → 1（计数类）
+- 空状态的可达性 → true（存在性）
+
+
+
+## lanqiaoOJ 389 摆花
+
+<img src="D:\Skills\knowledge\assets\image-20261230154046127.png" alt="image-20261230154046127" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261230154108433.png" alt="image-20261230154046127" style="zoom:60%;" />
+
+
+
+### 思路
+
+设状态 **dp[i] [j] 表示到第 i 种花为止（不一定以第 i 种花结尾），到第 j 个位置为止（1~j 都放了花）的情况下的总方案数**
+
+那么状态转移可以表示为（k 表示第 i 种花的数量） 
+$$
+dp[i][j]=\sum_{k=0}^{a[i]} dp[i-1][j-k]
+$$
+最后输出 `dp[n][m]`
+
+![image-20261230154919496](D:\Skills\knowledge\assets\image-20261230154919496.png)
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+const int N = 105;
+const int p = 1e6 + 7;
+ll a[N], dp[N][N];
+
+int main()
+{
+  int n, m; cin >> n >> m;
+  for (int i = 1; i <= n; i++) cin >> a[i];
+
+  // dp[i][j] = 前 i 种花摆 j 盆的方案数
+  // 初始化：dp[0][0] = 1（0 种花摆 0 盆，1 种方案）
+  dp[0][0] = 1;
+
+  for (int i = 1; i <= n; i++)
+  {
+    for (int j = 0; j <= m; j++)
+    {
+      ll sum = 0;
+      // j - k >= 0 && k <= a[i]
+      for (int k = 0; k <= min(j, (int)a[i]); k++) sum = (sum + dp[i - 1][j - k]) % p;
+      dp[i][j] = sum;
+    }
+  }
+  cout << dp[n][m];
+  return 0;
+}
+```
+
+
+
+
+
+## lanqiaoOJ 3711 选数异或
+
