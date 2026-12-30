@@ -2451,3 +2451,156 @@ int main()
 }
 ```
 
+
+
+
+
+
+
+
+
+# LCS
+
+## LCS 算法模型
+
+LCS（Longest Common Subsequence 最长公共子序列）是一个经典的DP模型。 
+
+这节课我们讲解**O(n^2)时间复杂度的LCS模型**
+
+LCS问题是给定两个序列A和B，求它们的最长公共子序列
+
+在求解LCS时，一般我们会设 `dp[i][j]` 表示 A[1...i] 序列和 B[1...j] 序列中（不规定结尾）的最长公共子序列的长度，状态转移方程为： `if a[i]==b[j]:dp[i][j] = dp[i-1][j-1]+1 `
+
+`else dp[i][j] = max(dp[i-1][j], dp[i][j-1])`
+
+解释一下：
+
+当a[i]=b[j]时，可以将他们作为插入到LCS的后面，使得长度变长1
+
+当a[i]!=b[j]说明此时LCS不会延长，那就要从 `dp[i-1][j]` 和 `dp[i][j-1]` 中取大的作为最长的长度
+
+<img src="D:\Skills\knowledge\assets\image-20261229121322313.png" alt="image-20261229121322313" style="zoom:67%;" />
+
+
+
+
+
+## lanqiaoOJ 1189 最长公共子序列
+
+<img src="D:\Skills\knowledge\assets\image-20261229161948891.png" alt="image-20261229161948891" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261229162013035.png" alt="image-20261229161948891" style="zoom:60%;" />
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 1005;
+int a[N], b[N];
+int dp[N][N];
+
+int main()
+{
+  int n, m; cin >> n >> m;
+  for (int i = 1; i <= n; i++) cin >> a[i];
+  for (int i = 1; i <= m; i++) cin >> b[i];
+
+  for (int i = 1; i <= n; i++)
+  {
+    for (int j = 1; j <= m; j++)
+    {
+      if (a[i] == b[j]) dp[i][j] = dp[i - 1][j - 1] + 1;
+      else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+    }
+  }
+
+  cout << dp[n][m] << '\n';
+  return 0;
+}
+```
+
+
+
+
+
+## 如何求出具体子序列
+
+(i ,j) 从 (n, m) 往回走，当 `a[i]=b[j]` 时，往左上角走变为 (i - 1, j - 1)，此时找到了一个公共元素`a[i]`或`b[j]`)，否则往左边或上边走（**选择较大的方向**）
+
+走到新位置后重复以上判断，直到走出边界
+
+![image-20261229164545086](D:\Skills\knowledge\assets\image-20261229164545086.png)
+
+
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 1005;
+int a[N], b[N];
+int dp[N][N];
+
+int main()
+{
+  int n, m; cin >> n >> m;
+  for (int i = 1; i <= n; i++) cin >> a[i];
+  for (int i = 1; i <= m; i++) cin >> b[i];
+
+  for (int i = 1; i <= n; i++)
+  {
+    for (int j = 1; j <= m; j++)
+    {
+      if (a[i] == b[j]) dp[i][j] = dp[i - 1][j - 1] + 1;
+      else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+    }
+  }
+
+  vector<int> v;
+  int x = n, y = m;
+  while (x && y) {
+    if (a[x] == b[y]) {
+      v.push_back(a[x]);
+      x--, y--;
+    } else if (dp[x - 1][y] > dp[x][y - 1]) x--;
+    else y--;
+  }
+
+  reverse(v.begin(), v.end());
+  for (const auto& i : v) {
+    cout << i << " ";
+  }
+
+  return 0;
+}
+```
+
+
+
+
+
+
+
+
+
+# LIS
+
+## LIS 算法模型
+
+LIS（最长上升子序列）是一个经典的 DP 模型
+
+子序列指的是一个序列中，按照原顺序选出若干个不一定连续的元素所组成的序列
+
+这节课我们讲解 **O(n^2) 时间复杂度的朴素 LIS 模型**，LIS 还有一种利用二分实现的 O(nlog n) 时间复杂度的模型，大家可以自行去学习，理解起来略有难度
+
+在求解 LIS 时，一般我们会设 **dp [i] 表示 1~i 序列中以 a [i] 结尾的最长上升子序列的长度**，
+
+状态转移方程为：
+$$
+\text{dp}[i] = \max(\text{dp}[i],\text{dp}[j] + 1), \text{if } a[i] > a[j]
+$$
+ 表示 a [i] 要插入到不同子序列后面的情况
+
+![image-20261229171547294](D:\Skills\knowledge\assets\image-20261229171547294.png)
