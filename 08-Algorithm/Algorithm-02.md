@@ -2812,3 +2812,209 @@ int main()
 
 ## lanqiaoOJ 3711 选数异或
 
+<img src="D:\Skills\knowledge\assets\image-20261231155744593.png" alt="image-20261231155744593" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261231155807679.png" alt="image-20261231155744593" style="zoom:60%;" />
+
+
+
+### 思路
+
+设状态
+$$
+\boldsymbol{dp[i][j]}
+$$
+**表示到第  i  个数字为止（但不一定以第  i  个数字结尾），异或和为  j  的子序列个数**
+
+对于第  i  层的状态，转移的方式有“选第  i  个”和“不选第  i  个”两种，转移方程为
+$$
+\boldsymbol{dp[i][j] = dp[i - 1][j] + dp[i - 1][j \land a[i]]}
+$$
+最后结果就是
+$$
+\boldsymbol{dp[n][x]}
+$$
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+const int N = 1e5 + 7;
+const int p = 998244353;
+int a[N];
+ll dp[N][70];
+
+int main()
+{
+  int n, x; cin >> n >> x;
+  for (int i = 1; i <= n; i++) cin >> a[i];
+
+  dp[0][0] = 1;
+
+  for (int i = 1; i <= n; i++)
+  {
+    for (int j = 0; j < 64; j++)
+    {
+      // 不选和选两种方案
+      dp[i][j] = (dp[i - 1][j] + dp[i - 1][j ^ a[i]]) % p;
+    }
+  }
+  cout << dp[n][x];
+  return 0;
+}
+```
+
+
+
+
+
+## lanqiaoOJ 505 数字三角形
+
+<img src="D:\Skills\knowledge\assets\image-20261231163722390.png" alt="image-20261231163722390" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261231163752913.png" alt="image-20261231163722390" style="zoom:60%;" />
+
+
+
+### 思路
+
+和线性dp中的简单的数字三角形类似，但增加一个维度k，**表示从该点 (i, j) 出发一共进行了k次右移（自然就有 n - i - k 次左移）**
+
+状态转移考虑一下k的影响即可： 
+$$
+\boldsymbol{dp[i][j][k] = a[i][j] + \max(dp[i+1][j][k], dp[i+1][j+1][k-1])}
+$$
+最后的结果需要根据总移动次数
+$$
+(n-1)
+$$
+的**奇偶性**分类讨论
+
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 105;
+int dp[N][N][N], a[N][N]; // 第三维记录往右走的次数
+
+int main()
+{
+  int n; cin >> n;
+  for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= i; j++) {
+      cin >> a[i][j];
+    }
+  }
+
+  for (int i = n; i >= 1; i--) {
+    for (int j = 1; j <= i; j++) {
+      // 第i层可能右移 0 ~ (n - i) 次
+      for (int k = 0; k <= n - i; k++) {
+        if (k >= 1) dp[i][j][k] = a[i][j] + max(dp[i + 1][j][k], dp[i + 1][j + 1][k - 1]);
+        else dp[i][j][k] = a[i][j] + dp[i + 1][j][k];
+      }
+    }
+  }
+
+  // 奇偶性判断
+  // 如果右移奇数次 如 5次 则最长路径右移3次或2次
+  // 如果右移偶数次 如 6次 则最长路径只能右移3次
+  if ((n - 1) & 1) cout << max(dp[1][1][(n - 1) / 2], dp[1][1][(n - 1) / 2 + 1]);
+  else cout << dp[1][1][(n - 1) / 2];
+
+  return 0;
+}
+```
+
+
+
+
+
+
+
+
+
+# 线性DP
+
+## 什么是 DP（动态规划）
+
+DP（动态规划）全称 Dynamic Programming，是运筹学的一个分支，是一种将复杂问题分解成很多**重叠的子问题**，并通过**子问题的解得到整个问题的解**的算法
+
+在动态规划中有一些概念： 
+
+状态：就是形如 `dp[i][j] = val` 的取值，其中 i，j 为下标，也是**用于描述、确定状态所需的变量**，val 为状态值
+
+状态转移：状态与状态之间的转移关系，一般可以表示为一个数学表达式，**转移方向决定迭代或递归方向**
+
+最终状态：也就是题目所求的状态，最后的答案
+
+
+
+## 动态规划的分析步骤
+
+1. 确定状态，一般为 “到第 i 个为止，xx 为 j（xx 为 k）的方案数 / 最小代价 / 最大价值”，可以根据数据范围和复杂度来推理
+2. 确定状态转移方程，即**从已知状态得到新状态的方法**，并确保按照这个方向一定可以正确地得到最终状态                                            根据状态转移的方向来决定使用迭代法还是递归法（记忆化）
+3. 确定最终状态并输出
+
+
+
+## lanqiaoOJ 1536 简单数字三角形
+
+<img src="D:\Skills\knowledge\assets\image-20261231165022099.png" alt="image-20261231165022099" style="zoom:60%;" /><img src="D:\Skills\knowledge\assets\image-20261231165054618.png" alt="image-20261231165022099" style="zoom:60%;" />
+
+
+
+### 思路
+
+设状态
+$$
+\boldsymbol{dp[i][j]}
+$$
+**表示从第 i 行第 j 列的元素往下走的所有路径当中最大的和**
+
+状态转移方程为
+$$
+\boldsymbol{dp[i][j] = \max(dp[i + 1][j], dp[i + 1][j + 1])}
+$$
+因为这里需要用下面的状态更新上面的，所以我们应该从下往上进行状态转移
+
+最后输出
+$$
+\boldsymbol{dp[1][1]}
+$$
+
+
+### 代码
+
+```c++
+#include <bits/stdc++.h>
+using namespace std;
+
+const int N = 105;
+int dp[N][N], a[N][N]; 
+
+int main()
+{
+  int n; cin >> n;
+  for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= i; j++) {
+      cin >> a[i][j];
+    }
+  }
+
+  for (int i = n; i >= 1; i--) {
+    for (int j = 1; j <= i; j++) {
+      dp[i][j] = a[i][j] + max(dp[i + 1][j], dp[i + 1][j + 1]);
+    }
+  }
+
+  
+  cout << dp[1][1];
+  return 0;
+}
+```
+
